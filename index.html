@@ -40,8 +40,14 @@ button:focus-visible{outline:3px dashed var(--acc);outline-offset:4px}
 .ctl button:active{transform:translateY(2px)}
 .ctl button.on{--bc:var(--acc);color:var(--acc)}
 .minibox{position:absolute;right:14px;bottom:14px;width:226px;background:var(--pn);--bc:var(--gold2);box-shadow:0 -3px 0 0 var(--bc),0 3px 0 0 var(--bc),-3px 0 0 0 var(--bc),3px 0 0 0 var(--bc);padding:4px}
-.minibox span{display:block;font:700 13px var(--lb);color:var(--gold);padding:0 2px 3px}
-#mini{display:block;width:100%;aspect-ratio:25/16;background:#000;cursor:pointer;image-rendering:pixelated}
+.minibox .mtog{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;font:700 13px var(--lb);color:var(--gold);padding:0 2px 3px}
+.minibox .mtog em{font-style:normal;font-size:14px}
+.minibox .mtog:hover{color:#fff3a0}
+.minibox.off{width:auto}
+.minibox.off #mini{display:none}
+.minibox.off .mtog{padding:2px 4px}
+#mini{display:block;width:100%;aspect-ratio:25/16;background:#000;cursor:grab;image-rendering:pixelated;touch-action:none}
+#mini.drag{cursor:grabbing}
 #notifs{position:absolute;top:14px;right:14px;z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:12px;width:min(300px,calc(100% - 28px));pointer-events:none}
 .nt{pointer-events:auto;cursor:pointer;width:100%;display:flex;align-items:center;gap:10px;padding:8px 12px 8px 10px;background:rgba(12,13,26,.93);--bc:var(--nc,var(--gold));box-shadow:0 -3px 0 0 var(--bc),0 3px 0 0 var(--bc),-3px 0 0 0 var(--bc),3px 0 0 0 var(--bc),inset 0 -3px 0 rgba(0,0,0,.4);color:#e6e9ff;font:700 13px/1.35 var(--lb);text-align:left;animation:ntIn .28s steps(5);position:relative}
 .nt:hover{background:rgba(26,28,52,.95)}
@@ -273,7 +279,7 @@ button:focus-visible{outline:3px dashed var(--acc);outline-offset:4px}
   <div id="notifs" aria-live="polite"></div>
   <div id="mpanel" aria-live="polite"></div>
   <div id="launch"></div>
-  <div class="minibox"><span>Carte</span><canvas id="mini" width="200" height="128" title="Carte : clique pour t'y rendre"></canvas></div>
+  <div class="minibox"><button class="mtog" id="miniTog" aria-expanded="true" title="Replier / déplier la carte (M)"><span>Carte</span><em>▾</em></button><canvas id="mini" width="200" height="128" title="Carte : clique ou reste appuyé pour te déplacer"></canvas></div>
   <div id="overlay"><div><h2>Génération…</h2><p>10 000 000 pixels à placer</p></div></div>
 </div>
 
@@ -356,7 +362,7 @@ details.legend summary{cursor:pointer;font:700 13px var(--lb);color:var(--gold);
 .mwin{width:min(520px,100%);max-height:100%;overflow:auto;background:var(--pn) linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/8px 8px;--bc:var(--gold2);box-shadow:0 -3px 0 0 var(--bc),0 3px 0 0 var(--bc),-3px 0 0 0 var(--bc),3px 0 0 0 var(--bc);padding:24px 22px}
 .mwin h2{margin:0;font:22px/1.3 var(--px);color:#fff;text-shadow:3px 3px 0 #3b2a8c;text-align:center}
 .mwin h2 span{color:var(--gold);text-shadow:3px 3px 0 #8a2a12}
-.msub{text-align:center;font:700 14px var(--lb);color:var(--acc);text-transform:uppercase;margin:8px 0 22px}
+.msub:empty{margin:0 0 22px}.msub{text-align:center;font:700 14px var(--lb);color:var(--acc);text-transform:uppercase;margin:8px 0 22px}
 .mlist{display:flex;flex-direction:column;gap:16px;padding:3px}
 .mb{min-height:48px;padding:0 16px;background:var(--pn2);--bc:#3a3f66;box-shadow:0 -3px 0 0 var(--bc),0 3px 0 0 var(--bc),-3px 0 0 0 var(--bc),3px 0 0 0 var(--bc),inset 0 -5px 0 rgba(0,0,0,.45),inset 0 3px 0 rgba(255,255,255,.07);font:12px var(--px);text-align:center}
 .mb:hover:not(:disabled){--bc:var(--gold);color:var(--gold)}
@@ -768,7 +774,7 @@ html[data-lv="4"] #top,html[data-lv="4"] #bottom,html[data-lv="4"] .labwin,html[
 @media (max-width:600px){.logo{font-size:26px}}
 @media (max-width:1100px){#top .info{display:none}}
 @media (max-width:820px){#top{gap:4px 8px;padding:8px}#top h1,#top .rb{display:none}#top .sbox{flex:1}#top .sbox label{font-size:11px}#top .sbox b{font-size:11px}#top .prog{order:9;flex-basis:100%}.topbtns{gap:10px}.topbtns button,#recBox summary{padding:0 8px;font-size:11px}#bottom{height:40vh}#shop .card{width:280px}#recs{position:fixed;left:8px;right:8px;top:64px;width:auto}#launch{gap:6px;padding:6px}#launch .chip{height:30px;padding:0 6px;font-size:10px}}
-@media (max-width:820px){#app{flex-direction:column;overflow:hidden;width:100%}.tag{display:none}.head{padding:12px 14px}#stage{height:52vh;flex:none}.minibox{width:130px}.minibox span{display:none}#hover{max-width:calc(100% - 190px);font-size:17px}.head h1{font-size:15px}.sbox b{font-size:12px}.ctl{gap:8px}.ctl button{font-size:12px;padding:0 7px}}
+@media (max-width:820px){#app{flex-direction:column;overflow:hidden;width:100%}.tag{display:none}.head{padding:12px 14px}#stage{height:52vh;flex:none}.minibox{width:130px}.minibox.off{width:auto}#hover{max-width:calc(100% - 190px);font-size:17px}.head h1{font-size:15px}.sbox b{font-size:12px}.ctl{gap:8px}.ctl button{font-size:12px;padding:0 7px}}
 </style>
 <section id="bottom" aria-label="Balles et laboratoire"><div id="shop"></div></section>
 </div>
@@ -1409,7 +1415,11 @@ function drawMini(){
  mctx.strokeRect((camX-cv.width/2/z)/MB,(camY-cv.height/2/z)/MB,cv.width/z/MB,cv.height/z/MB);
  for(let i=0;i<Math.min(80,balls.length);i++){const b=balls[i];mctx.fillStyle=TYPES[b.t].color;mctx.fillRect(b.x/MB-.5,b.y/MB-.5,1.2,1.2)}
 }
-mini.addEventListener('click',e=>{const r=mini.getBoundingClientRect();camX=(e.clientX-r.left)/r.width*W;camY=(e.clientY-r.top)/r.height*H;setFollow(false)});
+{const box=document.querySelector('.minibox'),tg=document.getElementById('miniTog');const paint=()=>{box.classList.toggle('off',!!OPT.miniOff);tg.setAttribute('aria-expanded',String(!OPT.miniOff));tg.querySelector('em').textContent=OPT.miniOff?'▸':'▾'};paint();tg.addEventListener('click',()=>{OPT.miniOff=!OPT.miniOff;saveOpt();paint()})}
+{let md=false;const go=e=>{const r=mini.getBoundingClientRect();camX=Math.max(0,Math.min(W,(e.clientX-r.left)/r.width*W));camY=Math.max(0,Math.min(H,(e.clientY-r.top)/r.height*H));setFollow(false)};
+ mini.addEventListener('pointerdown',e=>{if(e.button!==0)return;md=true;try{mini.setPointerCapture(e.pointerId)}catch(_){}mini.classList.add('drag');go(e);e.preventDefault()});
+ mini.addEventListener('pointermove',e=>{if(md)go(e)});
+ const up=()=>{md=false;mini.classList.remove('drag')};mini.addEventListener('pointerup',up);mini.addEventListener('pointercancel',up);mini.addEventListener('lostpointercapture',up)}
 
 /* ---------- contrôles ---------- */
 const ZOOMS=[.25,.5,1,1.5,2,3,4,6,8,12,16,24,32];
@@ -1459,6 +1469,7 @@ cv.addEventListener('pointercancel',()=>{clearTimeout(holdT);aim=null;down=null;
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;const k=e.key.toLowerCase();
  if(k===' '){e.preventDefault();if(!e.repeat&&!aim&&$('menu').hidden&&$('lab').hidden&&$('guide').hidden&&$('title').hidden){startAim(mouse);if(aim)aim.key=true}return}
  if(['w','a','s','d','z','q','arrowleft','arrowright','arrowup','arrowdown'].includes(k)){keys.add(k);setFollow(false);if(k.startsWith('arrow'))e.preventDefault()}
+ if(k==='m'&&!e.repeat&&$('title').hidden&&$('menu').hidden){$('miniTog').click();return}
  if(/^[1-9]$/.test(k)){const list=TYPES.filter(T=>S.has[T.id]);const T=list[+k-1];if(T){launchSel=T.id;buildLaunch()}}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k===' '&&aim&&aim.key)fireAim(e.shiftKey);keys.delete(k)});
 addEventListener('blur',()=>{keys.clear();aim=null});
@@ -1722,7 +1733,7 @@ function checkFuse(){if(fuseS!==S){fuseS=S;fuseSeen=null}const now=new Set(TYPES
 /* teinte rouge affichée : glisse en douceur vers sa cible (0 = arc-en-ciel au menu principal) */
 let AGT=0,VAG=0,lastVT=performance.now();setInterval(()=>{const n=performance.now(),dt=Math.min(.2,(n-lastVT)/1000);lastVT=n;const tg=WANT_MENU?0:AGT,d=tg-VAG;VAG=Math.abs(d)<.004?tg:VAG+Math.sign(d)*Math.min(Math.abs(d),dt/3.5);
  const gt=S&&!WANT_MENU&&(S.ev&&S.ev.k==='gold'&&S.time<S.ev.until||S.shine>S.time)?1:0,mtg=S&&!WANT_MENU&&S.ev&&S.ev.k==='meteor'&&S.time<S.ev.until?1:0;VGD+=Math.sign(gt-VGD)*Math.min(Math.abs(gt-VGD),dt/2);VMT+=Math.sign(mtg-VMT)*Math.min(Math.abs(mtg-VMT),dt/2);const gq=Math.round(VGD*24),mq=Math.round(VMT*24);
- const st=Math.round(VAG*60),key=st+'|'+gq+'|'+mq+'|'+CURBG;if(key!==lutStep){lutStep=key;buildLUT(st/60,0,mq/24);const dc=dawnC(st/60,0),R=document.documentElement.style;R.setProperty('--red',(st/60).toFixed(3));R.setProperty('--dawn',`rgb(${dc[0]|0},${dc[1]|0},${dc[2]|0})`)}},50);let VGD=0,VMT=0;setInterval(()=>{if(ready)drawMini()},400);
+ const st=Math.round(VAG*60),key=st+'|'+gq+'|'+mq+'|'+CURBG;if(key!==lutStep){lutStep=key;buildLUT(st/60,0,mq/24);const dc=dawnC(st/60,0),R=document.documentElement.style;R.setProperty('--red',(st/60).toFixed(3));R.setProperty('--dawn',`rgb(${dc[0]|0},${dc[1]|0},${dc[2]|0})`)}},50);let VGD=0,VMT=0;setInterval(()=>{if(ready&&!OPT.miniOff)drawMini()},400);
 
 /* ---------- sauvegarde ---------- */
 function rle(test){const o=[];let cur=false,run=0;for(let i=0;i<N;i++){const v=test(i);if(v===cur)run++;else{o.push(run.toString(36));cur=v;run=1}}o.push(run.toString(36));return o.join(',')}
@@ -1910,6 +1921,22 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem(SAVEKEY)||'null')}catch
 /* ---------- guide du débutant ---------- */
 const sq=(x,y,c,s=10)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${c}"/>`;
 function artGrid(){let o='';for(let y=0;y<13;y++)for(let x=0;x<34;x++){const d=Math.hypot(x-17,y-6.5);if(d<4)continue;const k=Math.min(15,Math.floor(d/1.6+(x*7%3)*.4));o+=sq(x*12,y*12,d>11?'#000':PALHEX[k],11)}return o}
+const GUIDE_OLD=[
+ {t:'Bienvenue !',a:()=>`<svg viewBox="0 0 408 156">${artGrid()}<circle cx="198" cy="80" r="6" fill="#fff"/><circle cx="215" cy="70" r="6" fill="#ff4d6d"/></svg>`,
+  x:`<p>Ton but : détruire les <b>10 000 000 pixels</b> de la carte le plus vite possible.</p><ul><li>Tu commences avec une seule balle dans une petite cavité au centre.</li><li>Chaque pixel détruit rapporte des <b>pièces</b> pour acheter plus de balles et d’améliorations.</li><li>Le <b>chrono</b> démarre au premier pixel cassé : bats tes records !</li></ul>`},
+ {t:'Lancer une balle',a:()=>`<svg viewBox="0 0 320 150"><rect x="20" y="40" width="120" height="80" fill="#141720"/><circle cx="60" cy="95" r="7" fill="#fff"/><path d="M60 95 L210 45" stroke="#ffd23f" stroke-width="4" stroke-dasharray="10 7"/><path d="M226 40 L204 38 L212 56Z" fill="#ffd23f"/><rect x="262" y="20" width="22" height="110" fill="#07080f"/><rect x="266" y="44" width="14" height="82" fill="#ffd23f"/><rect x="258" y="30" width="30" height="3" fill="#ff4d6d"/></svg>`,
+  x:`<ul><li><b>Maintiens le clic droit</b> (ou la touche <kbd>Espace</kbd>) sur la carte : le lanceur se place sur la zone détruite la plus proche. Sur écran tactile : <b>appui long</b>.</li><li>Bouge la souris pour <b>viser</b>, puis relâche.</li><li>Une <b>jauge</b> monte et descend : relâche au bon moment. Au-dessus du trait rouge, c’est <b>PARFAIT !</b> et la balle part très vite.</li><li><kbd>Maj</kbd> en relâchant lance toute la réserve. Le bouton <b>Tout lancer</b> vide la réserve depuis le centre.</li></ul>`},
+ {t:'Les pixels',a:()=>`<svg viewBox="0 0 340 120">${PALHEX.map((c,k)=>sq(10+k*20,30,c,18)).join('')}${[0,1,2,3,4,5].map(k=>sq(10+k*20,70,'#000',18)).join('')}<text x="10" y="20" fill="#8c92b8" font-size="14" font-family="monospace">fragile</text><text x="270" y="20" fill="#8c92b8" font-size="14" font-family="monospace">solide</text><text x="140" y="85" fill="#8c92b8" font-size="14" font-family="monospace">obscurité</text></svg>`,
+  x:`<ul><li>La <b>couleur</b> d’un pixel indique sa résistance : vert = un coup, puis bleu, violet, rose, rouge… jusqu’au gris acier, les plus durs.</li><li>Plus tu t’éloignes du centre, plus les pixels sont durs, et plus ils rapportent.</li><li>Tout ce qui n’est pas à côté d’une zone détruite reste dans l’<b>obscurité</b>.</li><li>Les pixels <b>blancs</b> sont indestructibles et ne comptent pas dans les 10 000 000 : ils forment un <b>dessin caché</b>, différent à chaque partie, que tu révèles en cassant tout autour.</li></ul>`},
+ {t:'La boutique',a:()=>`<svg viewBox="0 0 320 130"><rect x="10" y="10" width="300" height="110" fill="#15172a"/><rect x="24" y="24" width="12" height="12" fill="#fff"/><text x="44" y="35" fill="#eef0ff" font-size="14" font-family="monospace">BALLE  3/5</text>${[[24,52],[166,52],[24,88],[166,88]].map(([x,y])=>`<rect x="${x}" y="${y}" width="130" height="26" fill="#1d3324" stroke="#9be15d" stroke-width="3"/>`).join('')}<text x="34" y="70" fill="#eef0ff" font-size="12" font-family="monospace">+1 BALLE</text><text x="176" y="70" fill="#eef0ff" font-size="12" font-family="monospace">DÉGÂTS ×1,6</text><text x="34" y="106" fill="#eef0ff" font-size="12" font-family="monospace">VITESSE +10%</text><text x="176" y="106" fill="#eef0ff" font-size="12" font-family="monospace">RAYON +1</text></svg>`,
+  x:`<ul><li><b>+1 balle</b> ajoute une balle à ta <b>réserve</b> (en bas à gauche). Pense à la lancer !</li><li><b>Dégâts</b> et <b>Vitesse</b> renforcent toutes les balles de ce type.</li><li>Débloque la <b>Perceuse</b> (creuse des tunnels), la <b>Bombe</b>, l’<b>Éclair</b> et la <b>Chercheuse</b>.</li><li><b>Gains</b> multiplie les pièces de chaque pixel. Un bouton vert = tu peux te le payer.</li></ul>`},
+ {t:'Laboratoire de fusion',a:()=>`<svg viewBox="0 0 340 120"><rect x="20" y="35" width="70" height="50" fill="#15172a" stroke="#ff9f43" stroke-width="4"/><rect x="130" y="35" width="70" height="50" fill="#15172a" stroke="#7cf9ff" stroke-width="4"/><rect x="250" y="30" width="70" height="60" fill="#15172a" stroke="#39ff88" stroke-width="4"/><text x="102" y="68" fill="#ffd23f" font-size="22" font-family="monospace">+</text><text x="214" y="68" fill="#ffd23f" font-size="22" font-family="monospace">=</text>${sq(48,52,'#ff9f43',14)}${sq(158,52,'#7cf9ff',14)}${sq(276,50,'#39ff88',18)}</svg>`,
+  x:`<ul><li>Ouvre le <b>Laboratoire de fusion</b> (gros bouton doré de la boutique).</li><li><b>Glisse</b> deux pouvoirs dans les emplacements : Perceuse + Éclair = <b>Laser</b> !</li><li>Une fusion consomme des balles des deux parents et des pièces, et crée une nouvelle balle.</li><li>L’<b>arbre évolutif</b> monte jusqu’au niveau 5 : les fusions inconnues s’affichent « ??? » tant que tu n’as pas leurs parents.</li><li>Certaines fusions sont <b>rares</b>, <b>épiques</b>, <b>légendaires</b> ou <b>mythiques</b>, et d’autres demandent une condition : détruire le pixel doré, atteindre un palier…</li></ul>`},
+ {t:'Le pixel doré',a:()=>`<svg viewBox="0 0 320 150"><rect width="320" height="150" fill="#000"/>${[0,1,2,3,4,5,6,7].map(k=>{const a=k*Math.PI/4;return`<path d="M160 75 L${160+Math.cos(a)*70} ${75+Math.sin(a)*70}" stroke="#ffd23f" stroke-width="3" stroke-dasharray="6 6"/>`}).join('')}<circle cx="160" cy="75" r="40" fill="none" stroke="#fff3a0" stroke-width="4"/>${sq(150,65,'#ffd700',20)}</svg>`,
+  x:`<ul><li>Un <b>pixel doré</b> est caché quelque part dans l’obscurité, assez loin du centre.</li><li>Il est très résistant. Une fois détruit : <b>explosion géante</b>, gains <b>×3</b> et balles <b>+25 %</b> de vitesse.</li><li>Le temps pour le trouver compte aussi dans tes <b>records</b>. Les Perceuses sont idéales pour explorer.</li></ul>`},
+ {t:'Commandes',a:()=>`<svg viewBox="0 0 340 130">${[['Échap',10,20,70],['Z',140,20,30],['Q',105,58,30],['S',140,58,30],['D',175,58,30]].map(([l,x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="30" fill="#1d2040" stroke="#3c4370" stroke-width="3"/><text x="${x+w/2}" y="${y+20}" text-anchor="middle" fill="#7cf9ff" font-size="13" font-family="monospace">${l}</text>`).join('')}<rect x="250" y="15" width="56" height="86" rx="26" fill="#1d2040" stroke="#3c4370" stroke-width="3"/><path d="M278 15 V55 M250 55 H306" stroke="#3c4370" stroke-width="3"/><rect x="279" y="17" width="25" height="37" fill="#ffd23f" opacity=".6"/><rect x="275" y="28" width="6" height="16" fill="#7cf9ff"/></svg>`,
+  x:`<ul><li><kbd>Clic droit</kbd> maintenu ou <kbd>Espace</kbd> : viser et lancer.</li><li><kbd>Clic gauche</kbd> glissé ou <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> / flèches : déplacer la vue. <kbd>Molette</kbd> : zoomer.</li><li>Clique la <b>mini-carte</b> pour t’y rendre. <kbd>1</kbd>…<kbd>9</kbd> choisit le type de balle à lancer.</li><li><kbd>Échap</kbd> ouvre le <b>menu</b> : pause, sauvegarde, options… et ce guide. Bonne démolition !</li></ul>`}
+];
 const GUIDE=[
  {t:'Bienvenue !',x:`<p>Ton but : détruire les <b>10 000 000 pixels</b> de la carte le plus vite possible.</p><p>Le chrono démarre au premier pixel cassé : bats tes records.</p><p>Chaque partie terminée te rapporte une <b>carte à collectionner</b>.</p>`},
  {t:'La carte',q:['#stage'],in:1,x:`<ul><li>Le <b>noir</b> cache ce qui n’est pas encore exploré : casse autour pour le révéler.</li><li>Plus on s’éloigne du centre, plus les pixels sont durs et rapportent.</li><li>Les pixels <b>blancs</b> sont indestructibles : ils dessinent un motif caché.</li><li><kbd>Clic gauche</kbd> glissé ou <kbd>ZQSD</kbd> pour bouger, <kbd>molette</kbd> pour zoomer.</li></ul>`},
@@ -1963,7 +1990,7 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.19.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.20.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 $('tCont').onclick=e=>{blackHole()};
 /* sortie du menu principal : l'écran d'accueil est aspiré par un trou noir, puis implosion qui fait apparaître le jeu */
 function blackHole(){const t=$('title');if(t.classList.contains('bhole'))return;
