@@ -1,0 +1,14 @@
+name: Idée pour le jeu
+description: Propose une idée pour One Pixel Less. Elle apparaîtra dans la Boîte à idées du jeu.
+title: "[Idée] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Écris ton idée en quelques mots dans le **titre** (après « [Idée] »), c'est lui qui s'affiche dans le jeu.
+        Pour voter pour une idée, ajoute une réaction 👍 sur sa page.
+  - type: textarea
+    id: details
+    attributes:
+      label: Détails
+      description: Explique ton idée si besoin.

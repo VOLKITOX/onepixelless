@@ -24,7 +24,13 @@ button:focus-visible{outline:3px dashed var(--acc);outline-offset:4px}
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,.55))}
 #view{display:block;width:100%;height:100%;cursor:crosshair}
 #view.drag{cursor:grabbing}
-.ctl,#hover,.minibox,#toasts,#overlay,#launch{z-index:2}
+.ctl,#hover,.minibox,#toasts,#overlay,#launch,#zbar{z-index:2}
+#zbar{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 4px;background:rgba(14,12,24,.78);box-shadow:0 0 0 2px #3a3f66}
+#zbar button{width:28px;height:26px;padding:0;border:0;background:#1b1d38;color:var(--gold);font:16px/1 var(--px);cursor:pointer;box-shadow:inset 0 0 0 2px #3a3f66}
+#zbar button:hover{color:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+#zsl{writing-mode:vertical-lr;direction:rtl;width:22px;height:170px;margin:0;accent-color:var(--gold);cursor:pointer}
+#zval{font:700 11px var(--lb);color:#d6daf5;min-width:34px;text-align:center}
+@media (max-width:820px){#zsl{height:90px}#zbar{left:6px}}
 #launch{position:absolute;left:14px;bottom:14px;max-width:calc(100% - 270px);display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 10px;background:rgba(6,6,12,.9);--bc:var(--gold2);box-shadow:0 -3px 0 0 var(--bc),0 3px 0 0 var(--bc),-3px 0 0 0 var(--bc),3px 0 0 0 var(--bc)}
 #launch .lt{font:11px var(--px);color:var(--gold);margin-right:4px}
 #launch .chip{display:flex;align-items:center;gap:7px;height:36px;padding:0 10px;background:var(--pn2);--bc:#3a3f66;box-shadow:0 -3px 0 0 var(--bc),0 3px 0 0 var(--bc),-3px 0 0 0 var(--bc),3px 0 0 0 var(--bc),inset 0 -4px 0 rgba(0,0,0,.45);font:700 12px var(--lb);text-transform:uppercase}
@@ -279,6 +285,7 @@ button:focus-visible{outline:3px dashed var(--acc);outline-offset:4px}
   <div id="notifs" aria-live="polite"></div>
   <div id="mpanel" aria-live="polite"></div>
   <div id="launch"></div>
+  <div id="zbar" aria-label="Zoom"><button data-z="1" aria-label="Zoomer">+</button><input type="range" id="zsl" min="0" max="1000" value="500" aria-label="Niveau de zoom"><button data-z="-1" aria-label="Dézoomer">−</button><span id="zval">×1</span></div>
   <div class="minibox"><button class="mtog" id="miniTog" aria-expanded="true" title="Replier / déplier la carte (M)"><span>Carte</span><em>▾</em></button><canvas id="mini" width="200" height="128" title="Carte : clique ou reste appuyé pour te déplacer"></canvas></div>
   <div id="overlay"><div><h2>Génération…</h2><p>10 000 000 pixels à placer</p></div></div>
 </div>
@@ -391,6 +398,15 @@ details.legend summary{cursor:pointer;font:700 13px var(--lb);color:var(--gold);
 .tog{width:64px;height:32px;flex:none;background:#2a2d45;--bc:#3c4370;box-shadow:0 -3px 0 0 var(--bc),0 3px 0 0 var(--bc),-3px 0 0 0 var(--bc),3px 0 0 0 var(--bc);font:10px var(--px);color:var(--mut)}
 .tog.on{background:#1d3324;--bc:var(--grn);color:var(--grn)}
 .tog.thm{width:auto;padding:0 12px;white-space:nowrap}
+.ideas .ibar{display:flex;gap:10px;margin-bottom:10px}.ideas .ibar .go{flex:1}
+.ilist{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto}
+.idea button{width:100%;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:2px 10px;align-items:center;text-align:left;padding:8px 10px;background:#15172e;border:0;box-shadow:inset 0 0 0 2px #2c3160;color:var(--ink);cursor:pointer}
+.idea button:hover{box-shadow:inset 0 0 0 2px #7c86c8}
+.idea .iv{grid-row:1/3;font:700 14px var(--lb);color:#9ad8ff;min-width:52px}
+.idea .it{font-size:18px;line-height:1.2}.idea small{color:var(--mut);font-size:14px}
+.idea small u{text-decoration:none;color:var(--gold)}.idea small u.rd{color:#7cf0c8}
+.idea.top button{background:linear-gradient(90deg,#3a2a00,#1b1d38 70%);box-shadow:inset 0 0 0 2px var(--gold),0 0 18px rgba(255,210,63,.35)}
+.idea.top .iv{color:var(--gold)}
 @media (max-width:560px){html #top .sbox{padding:4px 6px;margin:2px;flex:1 1 auto}html #top .sbox label{font-size:9px}html #top .sbox b{font-size:10px;white-space:nowrap}html .topbtns{gap:6px}html .topbtns button,html #recBox summary{padding:0 6px;font-size:9px}html .otab{font-size:8px;letter-spacing:0}}
 .mtxt{margin:0;color:#c8cdf0;font-size:20px;text-align:center}
 .mctl{display:flex;align-items:center;gap:12px;flex:none}
@@ -798,6 +814,7 @@ html[data-lv="4"] #top,html[data-lv="4"] #bottom,html[data-lv="4"] .labwin,html[
       <button class="mb" id="tRec">Records</button>
       <button class="mb" id="tCards">Cartes</button>
       <button class="mb" id="tColl">Collection</button>
+      <button class="mb" id="tIdeas">Boîte à idées</button>
       <button class="mb" id="tOpt">Options</button>
       <button class="mb" id="tGuide">Guide du débutant</button>
     </div>
@@ -1429,10 +1446,15 @@ function drawMini(){
  const up=()=>{md=false;mini.classList.remove('drag')};mini.addEventListener('pointerup',up);mini.addEventListener('pointercancel',up);mini.addEventListener('lostpointercapture',up)}
 
 /* ---------- contrôles ---------- */
-const ZOOMS=[.25,.5,1,1.5,2,3,4,6,8,12,16,24,32];
+const ZOOMS=[.25,.5,1,1.5,2,3,4,6,8,12,16,24,32],ZMIN=.25,ZMAX=32,ZSTEP=Math.pow(2,1/4);
 function setZoom(nz,sx,sy){const z=S.zoom;if(sx==null){sx=cv.width/2;sy=cv.height/2}
  const wx=camX+(sx-cv.width/2)/z,wy=camY+(sy-cv.height/2)/z;S.zoom=nz;camX=wx-(sx-cv.width/2)/nz;camY=wy-(sy-cv.height/2)/nz}
-function zoomStep(dir,sx,sy){let i=ZOOMS.indexOf(S.zoom);if(i<0)i=6;i=Math.max(0,Math.min(ZOOMS.length-1,i+dir));setZoom(ZOOMS[i],sx,sy)}
+function zoomStep(dir,sx,sy){const l=Math.round(Math.log(S.zoom)/Math.log(ZSTEP))+dir;setZoom(Math.max(ZMIN,Math.min(ZMAX,Math.pow(ZSTEP,l))),sx,sy)}
+const zq=z=>Math.log(z/ZMIN)/Math.log(ZMAX/ZMIN),zfq=q=>ZMIN*Math.pow(ZMAX/ZMIN,q);
+{const zs=document.getElementById('zsl'),zv=document.getElementById('zval');let last=-1;
+ zs.addEventListener('input',()=>{setZoom(zfq(zs.value/1000));setFollow(false)});
+ document.querySelectorAll('#zbar [data-z]').forEach(b=>b.addEventListener('click',()=>zoomStep(+b.dataset.z)));
+ setInterval(()=>{if(!S||S.zoom===last)return;last=S.zoom;if(document.activeElement!==zs)zs.value=Math.round(zq(S.zoom)*1000);zv.textContent='×'+(S.zoom<10?S.zoom.toFixed(1):Math.round(S.zoom)).toString().replace('.',',')},100)}
 function setFollow(v){follow=v}
 function paintSnd(){}
 paintSnd();
@@ -1526,8 +1548,14 @@ function buildShop(){
 }
 const fuseKey=()=>TYPES.map(T=>T.p&&canFuse(T)?1:0).join('');
 function shopSig(){return JSON.stringify([S.t,S.has,S.mult,S.goldFound,fuseKey(),shopSel,S.auto||0])}
+function buyAct(k,n){const a=actions[k];if(!a||(a.max&&a.max()))return false;const c=a.cost();if(S.money<c){if(!n)uiDeny();return false}S.money-=c;if(n%3===0)uiBuy();else metaEvt('buy');a.buy();recalc();syncBalls();refreshShop(true);buildLaunch();return true}
+let HOLD=null,holdDone=false;
+function holdStop(){if(HOLD){clearTimeout(HOLD.t);if(HOLD.n>1)toast(HOLD.n+' achats');HOLD=null}}
+shopEl.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-act]');if(!b||b.dataset.act==='lab'||e.button!==0)return;holdStop();holdDone=false;const k=b.dataset.act;
+ HOLD={k,n:0,t:setTimeout(function rep(){if(!HOLD)return;holdDone=true;if(!buyAct(k,HOLD.n+1)){holdStop();return}HOLD.n++;HOLD.t=setTimeout(rep,Math.max(30,110-HOLD.n*6))},380)}});
+addEventListener('pointerup',holdStop);addEventListener('pointercancel',holdStop);addEventListener('blur',holdStop);
 shopEl.addEventListener('click',e=>{const sb=e.target.closest('[data-sel]');if(sb){shopSel=sb.dataset.sel;refreshShop(true);return}
- const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='lab'){openLab();return}const a=actions[b.dataset.act];if(!a||(a.max&&a.max()))return;const c=a.cost();if(S.money<c){uiDeny();return}S.money-=c;uiBuy();a.buy();recalc();syncBalls();refreshShop(true);buildLaunch()});
+ const b=e.target.closest('[data-act]');if(!b)return;if(b.dataset.act==='lab'){openLab();return}if(holdDone){holdDone=false;return}buyAct(b.dataset.act,0)});
 function refreshShop(force){const s=shopSig();if(force||s!==sig){sig=s;buildShop()}
  for(const b of shopEl.querySelectorAll('[data-act]')){const a=actions[b.dataset.act];if(!a||(a.max&&a.max()))continue;b.classList.toggle('no',S.money<a.cost());b.querySelector('em').textContent=fmt(a.cost())}
  for(const c of shopEl.querySelectorAll('[data-sel]')){const ks=chipActs[c.dataset.sel]||[];c.classList.toggle('can',ks.some(k=>{const a=actions[k];return a&&!(a.max&&a.max())&&S.money>=a.cost()}))}
@@ -1717,6 +1745,24 @@ function updBanner(v){let d=$('updb');if(!d){d=document.createElement('div');d.i
  d.innerHTML=`<span><b>Mise à jour v${v}</b> disponible</span><button class="mb sm">Redémarrer</button><button class="ux" aria-label="Plus tard">✕</button>`;
  d.querySelector('.mb').onclick=()=>{try{if(S&&S.started&&!S.won)save(false)}catch(e){}location.reload()};d.querySelector('.ux').onclick=()=>d.remove()}
 setTimeout(()=>checkUpdate(false),5000);setInterval(()=>checkUpdate(false),30*60*1000);
+/* ---------- boîte à idées (GitHub Issues : titre « [Idée] … », votes = 👍) ---------- */
+const IDEA_REPO='VOLKITOX/onepixelless',IDEA_NEW=`https://github.com/${IDEA_REPO}/issues/new?template=idee.yml`;
+let IDEAS=null,IDEAS_ERR=false,IDEAS_T=0;
+function openExt(u){try{window.open(u,'_blank','noopener')}catch(e){}}
+async function loadIdeas(force){
+ if(!force){try{const c=JSON.parse(localStorage.getItem('pixelbreaker_ideas')||'null');if(c&&Date.now()-c.t<180000){IDEAS=c.l;IDEAS_T=c.t;return}}catch(e){}}
+ try{const r=await fetch(`https://api.github.com/repos/${IDEA_REPO}/issues?state=open&per_page=100`,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});if(!r.ok)throw 0;
+  const j=await r.json();IDEAS=j.filter(x=>!x.pull_request&&/^\s*\[id[ée]e\]/i.test(x.title)).map(x=>({t:x.title.replace(/^\s*\[id[ée]e\]\s*/i,'')||'(sans titre)',u:x.html_url,v:(x.reactions&&x.reactions['+1'])||0,d:Date.parse(x.created_at),a:x.user?x.user.login:''}))
+   .sort((a,b)=>b.v-a.v||a.d-b.d);IDEAS_ERR=false;IDEAS_T=Date.now();try{localStorage.setItem('pixelbreaker_ideas',JSON.stringify({t:IDEAS_T,l:IDEAS}))}catch(e){}}
+ catch(e){IDEAS_ERR=true}}
+function ideaAge(d){const h=(Date.now()-d)/36e5;return h<1?'à l’instant':h<24?`il y a ${Math.floor(h)} h`:`il y a ${Math.floor(h/24)} j`}
+function ideasHTML(){let h='<div class="ideas"><div class="ibar"><button class="mb go" data-m="ideanew">Proposer une idée</button><button class="mb sm" data-m="idearef">Actualiser</button></div>';
+ if(IDEAS===null)h+='<p class="mtxt sm">Chargement…</p>';
+ else if(IDEAS_ERR&&!IDEAS.length)h+='<p class="mtxt sm">Impossible de charger les idées (connexion requise).</p>';
+ else if(!IDEAS.length)h+='<p class="mtxt sm">Aucune idée pour l’instant : propose la première !</p>';
+ else h+='<ol class="ilist">'+IDEAS.map((x,i)=>{const top=i===0&&x.v>0,ready=top&&Date.now()-x.d>=48*36e5;
+  return`<li class="idea${top?' top':''}"><button data-m="idea:${i}" title="Ouvrir pour voter"><span class="iv">👍 ${x.v}</span><span class="it">${escH(x.t)}</span><small>${escH(x.a)} · ${ideaAge(x.d)}${top?' · <u>En tête</u>':''}${ready?' · <u class="rd">48 h écoulées : prête à être ajoutée</u>':''}</small></button></li>`}).join('')+'</ol>';
+ return h+'<p class="mtxt sm">Proposer et voter (👍) se fait sur GitHub, avec un compte gratuit.</p></div>'}
 function notify(key,html,color,onClick,cls,life){life=life||6000;if(WANT_MENU)return;const box=$('notifs');if(!box)return;
  let n=NOT[key];if(n&&n.isConnected){n.innerHTML=html+'<i class="nb"></i>';n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump');clearTimeout(n._t);n._t=setTimeout(()=>closeNot(n),life);if(cls==='rain')confetti(n);return}
  const now=performance.now();if(notLast[key]&&now-notLast[key]<15000)return;notLast[key]=now;
@@ -1765,9 +1811,9 @@ let menuFromTitle=false;
 function openMenu(v,ft){menuFromTitle=!!ft;menuView=v||'main';showPanel(menuEl);aim=null;renderMenu()}
 function closeMenu(){hidePanel(menuEl)}
 function renderMenu(){
- const sub={cards:'Cartes',coll:'Collection',recs:'Records',audio:'Son et musique',main:'',saves:'Sauvegardes',save:'Sauvegarder',load:'Charger',opts:'Options',newg:'Nouvelle partie',rec:'Effacer les records',reset:'Réinitialisation complète'}[menuView];$('msub').textContent=sub;
+ const sub={ideas:'Boîte à idées',cards:'Cartes',coll:'Collection',recs:'Records',audio:'Son et musique',main:'',saves:'Sauvegardes',save:'Sauvegarder',load:'Charger',opts:'Options',newg:'Nouvelle partie',rec:'Effacer les records',reset:'Réinitialisation complète'}[menuView];$('msub').textContent=sub;
  menuEl.classList.toggle('sub',menuView!=='main');let h='<div class="mlist">';
- if(menuView==='main')h+=`<button class="mb go" data-m="resume">Reprendre</button><button class="mb" data-m="v:newg">Nouvelle partie</button><button class="mb" data-m="v:saves">Sauvegardes</button><button class="mb" data-m="binder">Cartes</button><button class="mb" data-m="v:coll">Collection</button><button class="mb" data-m="v:opts">Options</button><button class="mb" data-m="shot">Capture d’écran</button><button class="mb" data-m="guide">Guide du débutant</button><button class="mb" data-m="title">Menu principal</button>`;
+ if(menuView==='main')h+=`<button class="mb go" data-m="resume">Reprendre</button><button class="mb" data-m="v:newg">Nouvelle partie</button><button class="mb" data-m="v:saves">Sauvegardes</button><button class="mb" data-m="binder">Cartes</button><button class="mb" data-m="v:coll">Collection</button><button class="mb" data-m="v:ideas">Boîte à idées</button><button class="mb" data-m="v:opts">Options</button><button class="mb" data-m="shot">Capture d’écran</button><button class="mb" data-m="guide">Guide du débutant</button><button class="mb" data-m="title">Menu principal</button>`;
  else if(menuView==='saves'||menuView==='save'||menuView==='load'){const keyOf=id=>id==='auto'?SAVEKEY:SLOTKEY(id),canS=!menuFromTitle||hasProgress();
   const row=id=>{const m=readMeta(keyOf(id)),nm=id==='auto'?'Sauvegarde auto':'Emplacement '+id;
    if(m&&renaming===String(id))return`<div class="mrow srow ren"><span class="renbox"><small>${nm}</small><input id="renIn" type="text" maxlength="24" value="${escH(m.name||'')}" placeholder="Nom de la partie" aria-label="Nouveau nom pour ${nm}" autocomplete="off"></span><span class="mbtns"><button class="mb sm go" data-m="rn:${id}">OK</button><button class="mb sm" data-m="rx:${id}">Annuler</button></span></div>`;
@@ -1785,6 +1831,7 @@ function renderMenu(){
   else h+=(window.claude?'':'<p class="ocat">Mises à jour</p><div class="mrow"><span><b>Version '+VERSION+'</b><small>Vérifiée automatiquement au lancement</small></span><button class="mb sm" data-m="updchk">Rechercher</button></div>')+'<p class="ocat">Sauvegardes</p><div class="mrow"><span><b>Gérer les sauvegardes</b></span><button class="mb sm" data-m="v:saves">Ouvrir</button></div><p class="ocat">Records</p><div class="mrow"><span><b>Effacer les records</b></span><button class="mb sm danger" data-m="v:rec">Effacer</button></div><p class="ocat">Tout recommencer</p><div class="mrow"><span><b>Réinitialisation complète</b><small>Partie, sauvegardes, records, cartes, succès, prestige et réglages</small></span><button class="mb sm danger" data-m="v:reset">Réinitialiser</button></div>';
   h+='</div><button class="mb" data-m="v:main">Retour</button>'}
  else if(menuView==='cards')h+='<div class="opane coll">'+cardsTab()+'</div><button class="mb" data-m="v:main">Retour</button>';
+ else if(menuView==='ideas'){h+=ideasHTML()+'<button class="mb" data-m="v:main">Retour</button>';if(IDEAS===null)loadIdeas(false).then(()=>{if(menuView==='ideas'&&!menuEl.hidden)renderMenu()})}
  else if(menuView==='coll')h+=collHTML();
  else if(menuView==='recs'){h+='<div class="mrow" style="display:block"><div id="recs2" style="display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:4px 14px;font-size:19px;text-align:left"><span class="rh">Palier</span><span class="rh">Partie</span><span class="rh">Record</span>'+SPLITS.map(k=>`<span>${fmtInt(k)}</span><span>${S.splits[k]!=null?fmtT(S.splits[k]):'—'}</span><span>${REC[k]!=null?fmtT(REC[k]):'—'}</span>`).join('')+`<span style="color:var(--gold)">Pixel doré</span><span>${S.goldTime!=null?fmtT(S.goldTime):'—'}</span><span>${REC.gold!=null?fmtT(REC.gold):'—'}</span></div></div><button class="mb" data-m="v:main">Retour</button>`}
  else if(menuView==='audio'){const row=(on,vk,l,d)=>{const onv=on==='snd'?sndOn:OPT[on];return`<div class="mrow"><span><b>${l}</b><small>${d} · <span id="l_${vk}">${OPT[vk]} %</span></small></span><span class="mctl"><input type="range" data-v="${vk}" min="0" max="100" step="5" value="${OPT[vk]}" aria-label="${l}"><button class="tog${onv?' on':''}" data-m="t:${on}">${onv?'OUI':'NON'}</button></span></div>`};
@@ -1819,6 +1866,9 @@ $('mbody').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(
  else if(a==='l')loadKey(v==='auto'?SAVEKEY:SLOTKEY(v));
  else if(a==='new'){closeMenu();wipe()}
  else if(a==='updchk'){checkUpdate(true)}
+ else if(a==='ideanew'){openExt(IDEA_NEW)}
+ else if(a==='idearef'){IDEAS=null;renderMenu();loadIdeas(true).then(()=>{if(menuView==='ideas'&&!menuEl.hidden)renderMenu()})}
+ else if(a==='idea'){const x=IDEAS&&IDEAS[+v];if(x)openExt(x.u)}
  else if(a==='fullreset'){try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('pixelbreaker'))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k));Storage.prototype.setItem=function(){}}catch(e){}toast('Tout a été effacé');setTimeout(()=>{try{location.reload()}catch(e){}},400)}
  else if(a==='clrrec'){REC={};saveRec();toast('Records effacés');menuView='opts';renderMenu()}
  else if(a==='th'){setTheme(v);renderMenu()}
@@ -1997,9 +2047,10 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.22.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.23.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.23.0',['Molette de zoom à gauche de la carte, avec des niveaux intermédiaires','Rester appuyé sur une amélioration l’achète autant que possible','Boîte à idées : propose et vote, l’idée la plus votée est mise en avant']],
  ['2.22.0',['Notes de mise à jour affichées sur l’écran titre']],
  ['2.21.0',['Défis : 12 types différents, à réussir en temps limité','Récompenses selon la difficulté du défi','Nouveaux défis : coups critiques, zones à ouvrir, fusion, pixel spécial, pixel doré…']],
  ['2.20.0',['Mini-carte : reste appuyé et glisse pour déplacer la vue','Touche M pour replier ou déplier la mini-carte']],
@@ -2296,6 +2347,7 @@ dailyLabel();
 $('tDaily').onclick=()=>{if(hasProgress()){DAILY_PENDING=true;$('tmain').hidden=true;$('tconf').hidden=false}else startDaily()};
 $('tColl').onclick=()=>openMenu('coll',true);
 $('tCards').onclick=()=>openBinder();
+$('tIdeas').onclick=()=>openMenu('ideas',true);
 function cardsLabel(){const e=$('tCards');if(e)e.innerHTML='Cartes'+(META.cards&&META.cards.length?` <small>${META.cards.length}</small>`:'')}
 
 /* =====================================================================

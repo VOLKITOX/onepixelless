@@ -41,6 +41,12 @@ Pour publier une mise à jour auprès des joueurs :
 C'est tout : la version Windows télécharge le nouveau jeu et le lance au redémarrage, sans réinstaller.
 Les sauvegardes sont conservées. Une nouvelle image (fichier `.webp` ajouté) demande en revanche un nouveau zip.
 
+## Boîte à idées
+
+Le menu « Boîte à idées » du jeu affiche les issues ouvertes dont le titre commence par `[Idée]`, triées par nombre de 👍.
+L'idée la plus votée est mise en avant, avec la mention « 48 h écoulées » quand elle a au moins 48 heures.
+Proposer : [nouvelle idée](../../issues/new?template=idee.yml). Voter : réaction 👍 sur l'issue.
+
 ## Compiler la version Windows
 
 ```bash
