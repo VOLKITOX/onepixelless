@@ -1,8 +1,7 @@
 One Pixel Less - version 2.18.1 pour Windows (64 bits)
 
 Lancer le jeu
-  Double-clique sur OnePixelLess.exe.
-  Garde resources.neu dans le même dossier que l'exécutable.
+  Double-clique sur OnePixelLess.exe : tout le jeu est dans ce seul fichier.
 
 Premier lancement
   Windows peut afficher « Windows a protégé votre ordinateur » car le jeu
@@ -16,3 +15,7 @@ Configuration requise
 Sauvegardes
   La progression est enregistrée sur ce PC. Elle est séparée de celle de la
   version en ligne.
+
+Mises à jour
+  Le jeu se met à jour tout seul depuis GitHub : un bandeau propose de
+  redémarrer quand une nouvelle version est disponible.

@@ -52,13 +52,13 @@ src = re.sub(r'setFileVersion\([\d,]+\)', f'setFileVersion({maj},{mi},{pa},0,103
 src = re.sub(r'setProductVersion\([\d,]+\)', f'setProductVersion({maj},{mi},{pa},0,1033)', src)
 open('seticon.mjs', 'w').write(src)
 subprocess.run(['node', 'seticon.mjs'], check=True)
+subprocess.run(['node', 'embed.cjs'], check=True)  # resources.neu intégré : un seul .exe
 
 # 4. Zip final
 d = 'dist/One Pixel Less'
 shutil.rmtree('dist', ignore_errors=True)
 os.makedirs(d)
 shutil.copy('OnePixelLess.exe', d)
-shutil.copy('resources.neu', d)
 txt = re.sub(r'version [\d.]+', f'version {version}', open('LISEZMOI.txt', encoding='utf-8').read())
 open(os.path.join(d, 'LISEZMOI.txt'), 'w', encoding='utf-8').write(txt)
 with zipfile.ZipFile('OnePixelLess-Windows.zip', 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
@@ -66,4 +66,4 @@ with zipfile.ZipFile('OnePixelLess-Windows.zip', 'w', zipfile.ZIP_DEFLATED, comp
         for f in files:
             p = os.path.join(base, f)
             z.write(p, os.path.relpath(p, 'dist'))
-print('OK', version, '->', os.path.join(HERE, 'OnePixelLess-Windows.zip'))
+print('OK', version, '->', os.path.join(HERE, 'OnePixelLess.exe'), '+ OnePixelLess-Windows.zip')
