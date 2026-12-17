@@ -1,0 +1,14 @@
+{
+  "name": "onepixelless-windows-build",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "python3 build.py" },
+  "devDependencies": {
+    "@electron/asar": "^3.2.0",
+    "@fontsource/press-start-2p": "^5.0.0",
+    "@fontsource/silkscreen": "^5.0.0",
+    "@fontsource/vt323": "^5.0.0",
+    "pe-library": "^1.0.0",
+    "resedit": "^2.0.0"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "applicationId": "games.onepixelless",
+  "version": "2.18.1",
+  "defaultMode": "window",
+  "port": 47231,
+  "documentRoot": "/resources/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": false,
+  "tokenSecurity": "one-time",
+  "dataLocation": "system",
+  "modes": {
+    "window": {
+      "title": "One Pixel Less",
+      "width": 1280,
+      "height": 820,
+      "minWidth": 820,
+      "minHeight": 600,
+      "center": true,
+      "icon": "/resources/icon.png",
+      "enableInspector": false,
+      "borderless": false,
+      "maximize": false,
+      "hidden": false,
+      "resizable": true,
+      "exitProcessOnClose": true
+    }
+  },
+  "cli": {
+    "binaryName": "OnePixelLess",
+    "resourcesPath": "/resources/",
+    "binaryVersion": "6.4.0"
+  }
+}
