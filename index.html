@@ -1237,7 +1237,7 @@ function goldBlast(x,y){
  for(let dy=-GOLD_R;dy<=GOLD_R;dy++){const yy=y+dy;if(yy<0||yy>=H)continue;for(let dx=-GOLD_R;dx<=GOLD_R;dx++){const xx=x+dx;if(xx<0||xx>=W||dx*dx+dy*dy>R2)continue;const j=yy*W+xx;if(hp[j]>0&&hp[j]!==WALL)kill(j)}}
  if(OPT.parts)for(let k=0;k<260;k++){const a=Math.random()*6.283,v=5+Math.random()*40;parts.push({x:x+.5,y:y+.5,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.8+Math.random()*1.2,c:Math.random()<.7?'#ffd700':'#fff6c0'})}
 }
-function damageCell(i,d){const h=hp[i];if(h===0||h===WALL)return false;if(Math.random()<CRIT){d*=10;critFx(i)}const n=h-d;if(n>=1){hp[i]=n;return false}kill(i);return true}
+function damageCell(i,d){const h=hp[i];if(h===0||h===WALL)return false;if(Math.random()<CRIT){d*=10;critFx(i);if(DF&&DF.k==='crit')DF.p++}const n=h-d;if(n>=1){hp[i]=n;return false}kill(i);return true}
 function solidAt(x,y){if(x<0||y<0||x>=W||y>=H)return 2;return hp[y*W+x]>0?1:0}
 
 const dmgOf=T=>T.dmg*Math.pow(1.6,S.t[T.id].d)*mastMul(T);
@@ -1441,7 +1441,7 @@ function launch(id,x,y,dx,dy,power,count,quiet){
  const perf=power>=PERFECT,boost=perf?1.5:power;
  for(let k=0;k<count;k++){const spread=count>1?(k/(count-1)-.5)*.9:0,c=Math.cos(spread),s2=Math.sin(spread);
   const b=newBall(ti);b.x=x;b.y=y;b.dx=dx*c-dy*s2;b.dy=dx*s2+dy*c;b.boost=boost;balls.push(b);S.t[id].l++;if(DEV.balls)S.t[id].n++}
- if(!quiet)metaEvt(perf?'perf':'miss');if(perf&&!quiet){fx.push({k:4,x,y,txt:'PARFAIT !',l:1.2});chime()}else blip(14);
+ if(!quiet){metaEvt(perf?'perf':'miss');metaEvt('launch',count)}if(perf&&!quiet){fx.push({k:4,x,y,txt:'PARFAIT !',l:1.2});chime()}else blip(14);
  pickSel();buildLaunch();
 }
 function worldOf(sx,sy){const z=S.zoom;return[camX+(sx-cv.width/2)/z,camY+(sy-cv.height/2)/z]}
@@ -1646,7 +1646,7 @@ function highlight(){const focus=drag?drag.id:(labA&&!labB?labA:!labA&&labB?labB
 function dragStart(e,id,src,el){if(e.button!==0)return;suppress=false;drag={id,src,el,x:e.clientX,y:e.clientY,moved:false,ghost:null};highlight()}
 $('treeIn').addEventListener('click',e=>{const f=e.target.closest('[data-lf]');if(f){labF=f.dataset.lf;buildLab();return}const b=e.target.closest('[data-fuse]');if(b){const R=TYPES[TI[b.dataset.fuse]];if(R&&canFuse(R)){btnBurst(b);buyFusion(R)}}});
 /* achat d'une fusion depuis la vitrine */
-function buyFusion(R){const need=NEED[R.tier],cost=fcost(R);S.money-=cost;if(!DEV.balls)for(const p of R.p){const q=S.t[p];q.n-=need;if(q.l>q.n)q.l=q.n}const first=!S.has[R.id];S.has[R.id]=true;S.t[R.id].n++;launchSel=R.id;syncBalls();buildLaunch();chime();
+function buyFusion(R){const need=NEED[R.tier],cost=fcost(R);S.money-=cost;if(DF&&DF.k==='fuse')DF.p++;if(!DEV.balls)for(const p of R.p){const q=S.t[p];q.n-=need;if(q.l>q.n)q.l=q.n}const first=!S.has[R.id];S.has[R.id]=true;S.t[R.id].n++;launchSel=R.id;syncBalls();buildLaunch();chime();
  {const ra=rarOf(R);if(first&&ra.k>=1)fanfare(true);toast(first?(ra.k?'Fusion '+ra.n.toLowerCase()+' ! ':'')+'Nouvelle balle : '+R.name+' ! Elle t’attend dans la réserve.':'+1 '+R.name+' en réserve')}buildLab();refreshShop(true)}
 $('treeIn').addEventListener('mouseover',e=>{const c=e.target.closest('.pc');const on=c&&c.dataset.a?[c.dataset.a,c.dataset.b]:[];for(const n of document.querySelectorAll('#treeIn .lc'))n.classList.toggle('hl',on.includes(n.dataset.id))});
 
@@ -1990,7 +1990,7 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.20.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.21.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 $('tCont').onclick=e=>{blackHole()};
 /* sortie du menu principal : l'écran d'accueil est aspiré par un trou noir, puis implosion qui fait apparaître le jeu */
 function blackHole(){const t=$('title');if(t.classList.contains('bhole'))return;
@@ -2079,7 +2079,7 @@ let critT=0;
 function critFx(i){const n=performance.now();if(n-critT<220)return;critT=n;fx.push({k:4,x:i%W+.5,y:((i/W)|0)+.5,txt:'CRIT ×10',l:.9,s:11,c:'#ff6b6b'});if(AC&&sndOn&&AC.state==='running'){const [v,pan]=spatial(i%W+.5,((i/W)|0)+.5);if(v<.03)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.setValueAtTime(1568,t);o.frequency.exponentialRampToValueAtTime(2093,t+.06);g.gain.setValueAtTime(.065*v,t);g.gain.exponentialRampToValueAtTime(.0005,t+.07);o.connect(g);out(g,pan);o.start(t);o.stop(t+.08)}}
 
 /* ---------- appelé à chaque pixel détruit (doit rester léger) ---------- */
-function metaKill(i,x,y,r){kAcc++;moneyAcc+=r;floatAcc+=r;if(CURT>=0)MK[CURT]++;if(SPECM.size&&SPECM.has(i))hitSpecial(i,x,y);if(DF&&DF.k==='type'&&CURT===DF.ti)DF.p++}
+function metaKill(i,x,y,r){kAcc++;moneyAcc+=r;floatAcc+=r;if(CURT>=0)MK[CURT]++;if(SPECM.size&&SPECM.has(i)){hitSpecial(i,x,y);if(DF&&DF.k==='spec')DF.p++}if(DF&&DF.k==='type'&&CURT===DF.ti)DF.p++}
 
 /* ---------- multiplicateur global ---------- */
 const prestMul=()=>(1+.25*(META.prest||0))*(1+.1*talLv('gain'));
@@ -2094,16 +2094,32 @@ function startEvent(){const k=Math.random()<.5?'meteor':'gold';
 function meteorTick(){const e=S.ev;if(!e||e.k!=='meteor'||S.time>e.until||e.n>=24)return;e.n++;const o=randSpot(),b=newBall(0);b.x=o[0];b.y=o[1];const a=Math.random()*6.283;b.dx=Math.cos(a);b.dy=Math.sin(a);b.boost=1.4;b.tmp=S.time+20;balls.push(b);fx.push({k:2,x:o[0],y:o[1],r:6,l:.5,m:.5})}
 
 /* ---------- défis du moment ---------- */
-let DF=null,dfDone=0;
-function newDefi(){const own=TYPES.filter(T=>S.has[T.id]&&T.tier===1&&T.id!=='basic'&&T.id!=='gains');const rate=Math.max(10,kLong);const opts=[
- ()=>({k:'px',txt:'Casse '+fmtInt(Math.round(Math.max(300,rate*60)/100)*100)+' pixels',goal:Math.round(Math.max(300,rate*60)/100)*100,p:0}),
- ()=>({k:'perf',txt:'Réussis 3 lancers PARFAITS',goal:3,p:0}),
- ()=>({k:'combo',txt:'Atteins un combo ×2',goal:1,p:0}),
- ()=>({k:'buy',txt:'Achète 5 améliorations',goal:5,p:0})];
- if(own.length){const T=own[(Math.random()*own.length)|0],g=Math.round(Math.max(200,rate*30)/100)*100;opts.push(()=>({k:'type',ti:TI[T.id],txt:'Casse '+fmtInt(g)+' pixels avec '+T.name,goal:g,p:0}))}
- DF=opts[(Math.random()*opts.length)|0]();DF.rew=Math.max(80,incEMA*45)*prestMul();DF.p=0}
-function metaEvt(k,v){if(k==='perf'){S.perfRun=(S.perfRun||0)+1;if(DF&&DF.k==='perf')DF.p++}else if(k==='miss'){S.perfRun=0}else if(k==='buy'&&DF&&DF.k==='buy')DF.p++}
-function checkDefi(){if(!DF)return;if(DF.k==='px')DF.p=Math.min(DF.goal,DF.p);if(DF.p>=DF.goal){S.money+=DF.rew;S.total+=DF.rew;META.defis=(META.defis||0)+1;saveMeta();notify('df',`<span class="ni"><i style="--bl:var(--grn)"></i></span><span><b>Défi réussi !</b>+${fmt(DF.rew)} pièces</span>`,'#9be15d',null);coinRain(10);DF=null;dfDone=S.time+3}}
+let DF=null,dfDone=0,dfLast='';
+const r100=v=>Math.max(100,Math.round(v/100)*100),rint=(a,b)=>a+((Math.random()*(b-a+1))|0);
+function blkCount(){let n=0;for(let b=0;b<mClr.length;b++)if(mClr[b])n++;return n}
+/* Chaque défi : objectif adapté au rythme actuel, temps limité, récompense = secondes de revenu selon la difficulté. */
+const DFK=[
+ {k:'px',w:3,f:r=>{const g=r100(Math.max(300,r*60*1.3));return{txt:`Casse ${fmtInt(g)} pixels en 1 min`,goal:g,t:60,sec:70}}},
+ {k:'type',w:3,ok:()=>dfOwn().length>0,f:r=>{const L=dfOwn(),T=L[(Math.random()*L.length)|0],tot=TYPES.reduce((a,U)=>a+(S.t[U.id]?S.t[U.id].l:0),0)||1,sh=Math.max(.15,S.t[T.id].l/tot),g=r100(Math.max(150,r*90*sh*1.2));return{ti:TI[T.id],txt:`Casse ${fmtInt(g)} pixels avec ${T.name}`,goal:g,t:120,sec:60}}},
+ {k:'perf',w:2,ok:()=>dfBalls()>=3,f:()=>{const n=rint(2,4);return{txt:`Réussis ${n} lancers PARFAITS`,goal:n,t:90,sec:20+15*n}}},
+ {k:'perfrun',w:1,ok:()=>dfBalls()>=8,f:()=>({txt:'Enchaîne 3 lancers PARFAITS d’affilée',goal:3,t:150,sec:110})},
+ {k:'combo',w:2,f:()=>{const hard=Math.random()<.35,mu=CTIERS[hard?2:1][1];return{cm:mu,txt:`Atteins un combo ×${mu}`,goal:1,t:90,sec:hard?100:40}}},
+ {k:'buy',w:2,f:()=>{const n=rint(3,7);return{txt:`Achète ${n} améliorations`,goal:n,t:120,sec:8+5*n}}},
+ {k:'launch',w:2,ok:()=>dfBalls()>=5,f:()=>{const n=rint(3,6);return{txt:`Lance ${n} balles`,goal:n,t:90,sec:25}}},
+ {k:'crit',w:2,f:r=>{const n=Math.max(3,Math.round(r*60*CRIT));return{txt:`Réussis ${n} coups critiques`,goal:n,t:75,sec:50}}},
+ {k:'blk',w:2,ok:()=>S.destroyed>2000,f:()=>{const n=rint(2,5);return{txt:`Ouvre ${n} nouvelles zones de la carte`,goal:n,t:120,sec:30+12*n}}},
+ {k:'spec',w:1,ok:()=>SPECM.size>0,f:()=>({txt:'Casse un pixel spécial',goal:1,t:180,sec:50})},
+ {k:'fuse',w:1,ok:()=>TYPES.some(R=>R.p&&!S.has[R.id]&&canFuse(R)),f:()=>({txt:'Réalise une fusion au labo',goal:1,t:120,sec:40})},
+ {k:'gold',w:1,ok:()=>!S.goldFound&&goldIdx>=0&&S.destroyed>1.5e6,f:()=>({txt:'Trouve et casse le pixel doré',goal:1,t:300,sec:150})}];
+function dfOwn(){return TYPES.filter(T=>S.has[T.id]&&T.id!=='gains'&&S.t[T.id]&&S.t[T.id].l>0)}
+function dfBalls(){return TYPES.reduce((a,T)=>a+(S.t[T.id]?S.t[T.id].n:0),0)}
+function newDefi(){const rate=Math.max(10,kLong),C=DFK.filter(d=>d.k!==dfLast&&(!d.ok||d.ok()));let tw=C.reduce((a,d)=>a+d.w,0),x=Math.random()*tw,d=C[0];for(const c of C){x-=c.w;if(x<=0){d=c;break}}
+ DF=Object.assign({k:d.k,p:0},d.f(rate));dfLast=d.k;DF.end=S.time+DF.t;DF.rew=Math.max(DF.sec*1.5,incEMA*DF.sec)*prestMul();if(DF.k==='blk')DF.b0=blkCount()}
+function metaEvt(k,v){if(k==='perf'){S.perfRun=(S.perfRun||0)+1;if(DF&&DF.k==='perf')DF.p++;if(DF&&DF.k==='perfrun')DF.p=Math.max(DF.p,S.perfRun)}else if(k==='miss'){S.perfRun=0;if(DF&&DF.k==='perfrun')DF.p=0}else if(k==='buy'&&DF&&DF.k==='buy')DF.p++
+ else if(DF&&DF.k===k)DF.p+=(v||1)}
+function checkDefi(){if(!DF)return;if(DF.k==='blk')DF.p=Math.max(0,blkCount()-DF.b0);if(DF.k==='gold')DF.p=S.goldFound?1:0;
+ if(DF.p>=DF.goal){S.money+=DF.rew;S.total+=DF.rew;META.defis=(META.defis||0)+1;saveMeta();notify('df',`<span class="ni"><i style="--bl:var(--grn)"></i></span><span><b>Défi réussi !</b>+${fmt(DF.rew)} pièces</span>`,'#9be15d',null);coinRain(10);DF=null;dfDone=S.time+20+Math.random()*20;return}
+ if(S.time>DF.end){notify('df',`<span class="ni"><i style="--bl:#8c92b8"></i></span><span><b>Défi expiré</b>${DF.txt}</span>`,'#8c92b8',null,'',3500);DF=null;dfDone=S.time+25}}
 
 /* ---------- succès ---------- */
 const ACH=[
@@ -2180,7 +2196,7 @@ function renderPanel(){const p=$('mpanel');if(!p)return;let h='';
  if(S.daily)h+=`<div class="mp tag">Défi du jour · ${S.daily.split('-').reverse().join('/')}</div>`;
  if(comboMul>1)h+=`<div class="mp combo c${Math.min(4,CTIERS.findIndex(c=>c[1]===comboMul)+1)}"><span>COMBO</span><b>×${String(comboMul).replace('.',',')}</b><i style="width:${Math.round(Math.min(1,comboT/1.2)*100)}%"></i></div>`;
  const e=S.ev;if(e&&S.time<e.until){const n={gold:'Heure dorée · pièces ×3',rainbow:'Arc-en-ciel · pièces ×2',meteor:'Pluie de météores'}[e.k];h+=`<div class="mp ev ${e.k}"><span>${n}</span><b>${fmtT(e.until-S.time)}</b></div>`}
- if(DF)h+=`<div class="mp df"><span class="k">Défi</span><span class="t">${DF.txt}</span><span class="pb"><i style="width:${Math.min(100,DF.p/DF.goal*100)}%"></i></span><span class="r">${fmtInt(Math.min(DF.p,DF.goal))}/${fmtInt(DF.goal)} · +${fmt(DF.rew)}</span></div>`;
+ if(DF)h+=`<div class="mp df"><span class="k">Défi</span><span class="t">${DF.txt}</span><span class="pb"><i style="width:${Math.min(100,DF.p/DF.goal*100)}%"></i></span><span class="r">${fmtInt(Math.min(DF.p,DF.goal))}/${fmtInt(DF.goal)} · ${Math.max(0,Math.ceil(DF.end-S.time))} s · +${fmt(DF.rew)}</span></div>`;
  const g=nextGoal();if(g)h+=`<div class="mp ng"><span class="k">Prochain · ${g.vb}</span><span class="t">${g.t} · ${fmt(g.v)}</span><span class="r">${fmtEta(g.eta)}</span></div>`;
  if(S.started&&S.destroyed>50){const rt=recAt(S.destroyed);if(rt!=null){const dlt=S.time-rt;h+=`<div class="mp gh ${dlt<=0?'ok':'ko'}"><span class="k">Vs record</span><b>${dlt<=0?'−':'+'}${fmtT(Math.abs(dlt))}</b></div>`}}
  if(p._h!==h){p._h=h;p.innerHTML=h}}
@@ -2192,7 +2208,7 @@ setInterval(()=>{if(!ready||!S)return;const n=performance.now(),dt=Math.min(1,(n
  // combo : pic de destructions par rapport à la moyenne récente
  const rate=kAcc/Math.max(.05,dt);kAcc=0;if(playing){kShort+=(rate-kShort)*.6;kLong+=(Math.max(5,rate)-kLong)*Math.min(1,dt/8)}
  const ratio=kShort/Math.max(5,kLong);let m=1;for(const [th,mu] of CTIERS)if(ratio>=th)m=mu;
- if(m>comboMul){comboMul=m;comboT=1.2;comboSnd(m);juice(.15+.06*m);if(DF&&DF.k==='combo'&&m>=2)DF.p=1}else if(m===comboMul&&m>1)comboT=1.2;else{comboT-=dt;if(comboT<=0){comboMul=Math.max(1,m);comboT=comboMul>1?1.2:0}}
+ if(m>comboMul){comboMul=m;comboT=1.2;comboSnd(m);juice(.15+.06*m);if(DF&&DF.k==='combo'&&m>=(DF.cm||2))DF.p=1}else if(m===comboMul&&m>1)comboT=1.2;else{comboT-=dt;if(comboT<=0){comboMul=Math.max(1,m);comboT=comboMul>1?1.2:0}}
  GMUL=prestMul()*evMul()*comboMul;
  // revenus moyens (pour les estimations)
  const inc=moneyAcc/Math.max(.05,dt);moneyAcc=0;if(playing){incEMA+=(inc-incEMA)*Math.min(1,dt/6);S.inc=incEMA}
