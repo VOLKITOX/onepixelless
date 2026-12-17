@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>One Pixel Less</title>
+<style>html,body{margin:0;height:100%;background:#07060b}</style></head>
+<body><script>
+/* Chargeur Windows : lance la dernière version du jeu téléchargée depuis GitHub si elle est plus récente que celle livrée, sinon game.html. */
+(async function(){
+ const vcmp=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
+ let html=await (await fetch('game.html',{cache:'no-store'})).text();
+ const bv=(html.match(/const VERSION='([\d.]+)'/)||[])[1]||'0',fonts=(html.match(/<style>@font-face[\s\S]*?<\/style>/)||[''])[0];
+ try{const uv=localStorage.getItem('pixelbreaker_upd_ver'),uh=localStorage.getItem('pixelbreaker_upd_html');
+  if(uv&&uh&&vcmp(uv,bv)>0)html=uh.replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">\s*/,'').replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2[^>]*>/,()=>fonts);
+  else if(uv){localStorage.removeItem('pixelbreaker_upd_ver');localStorage.removeItem('pixelbreaker_upd_html')}}catch(e){}
+ window.OPL_LOADER=true;document.open();document.write(html);document.close();
+})();
+</script></body></html>

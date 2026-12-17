@@ -743,6 +743,8 @@ html[data-lv="4"] #top,html[data-lv="4"] #bottom,html[data-lv="4"] .labwin,html[
 @keyframes bobt{to{transform:translateY(-5px)}}
 #splash{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 42%,#1f1722,#07060b 70%);cursor:pointer}
 #splash.out{animation:splOut .35s ease forwards}
+#updb{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:150;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 16px;background:rgba(14,12,24,.94);box-shadow:0 0 0 2px #7cf0c8,0 10px 30px rgba(0,0,0,.5);color:var(--ink);font:700 13px var(--lb);white-space:nowrap;animation:tin .25s steps(4)}
+#updb b{color:#7cf0c8}#updb .ux{background:none;border:0;color:var(--mut);font:14px var(--px);cursor:pointer;padding:4px}
 .spin{display:flex;flex-direction:column;align-items:center;gap:20px}
 .sbadge{width:min(220px,46vw);aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 72% 40%,#fff6ec,#ead4bf);box-shadow:0 0 0 6px #c47f66,0 0 0 11px #2b1a14,0 24px 70px rgba(196,127,102,.4);animation:splIn .9s cubic-bezier(.2,.8,.2,1) both}
 .sbadge img{display:block;width:100%;height:100%}
@@ -1682,6 +1684,21 @@ function randSpot(){const L=[];for(let b=0;b<mClr.length;b++)if(mClr[b])L.push(b
 
 /* ---------- notifications (en haut à droite de la carte) ---------- */
 const NOT={},notLast={};
+/* ---------- mises à jour automatiques depuis GitHub ---------- */
+const UPD_SRC='https://raw.githubusercontent.com/VOLKITOX/onepixelless/main/index.html';
+const vcmp=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
+let UPD_BUSY=false;
+async function checkUpdate(manual){if((window.claude&&!manual)||UPD_BUSY)return;UPD_BUSY=true;
+ try{const r=await fetch(UPD_SRC+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const h=await r.text(),v=(h.match(/const VERSION='([\d.]+)'/)||[])[1];
+  if(!v||vcmp(v,VERSION)<=0){if(manual)toast('Le jeu est à jour (v'+VERSION+')');return}
+  if(window.OPL_LOADER){try{localStorage.setItem('pixelbreaker_upd_html',h);localStorage.setItem('pixelbreaker_upd_ver',v)}catch(e){}}
+  updBanner(v)}
+ catch(e){if(manual)toast('Impossible de vérifier les mises à jour')}
+ finally{UPD_BUSY=false}}
+function updBanner(v){let d=$('updb');if(!d){d=document.createElement('div');d.id='updb';document.body.appendChild(d)}
+ d.innerHTML=`<span><b>Mise à jour v${v}</b> disponible</span><button class="mb sm">Redémarrer</button><button class="ux" aria-label="Plus tard">✕</button>`;
+ d.querySelector('.mb').onclick=()=>{try{if(S&&S.started&&!S.won)save(false)}catch(e){}location.reload()};d.querySelector('.ux').onclick=()=>d.remove()}
+setTimeout(()=>checkUpdate(false),5000);setInterval(()=>checkUpdate(false),30*60*1000);
 function notify(key,html,color,onClick,cls,life){life=life||6000;if(WANT_MENU)return;const box=$('notifs');if(!box)return;
  let n=NOT[key];if(n&&n.isConnected){n.innerHTML=html+'<i class="nb"></i>';n.classList.remove('bump');void n.offsetWidth;n.classList.add('bump');clearTimeout(n._t);n._t=setTimeout(()=>closeNot(n),life);if(cls==='rain')confetti(n);return}
  const now=performance.now();if(notLast[key]&&now-notLast[key]<15000)return;notLast[key]=now;
@@ -1747,7 +1764,7 @@ function renderMenu(){
   if(optTab==='son')h+=`<p class="ocat">Musique</p><div class="mrow"><span><b>Thème musical</b></span><span class="mctl">${[['cosmos','Cosmos'],['chip','Arcade 8 bits']].map(([k,l])=>`<button class="tog thm${OPT.theme===k?' on':''}" data-m="th:${k}">${l}</button>`).join('')}</span></div>`+'<p class="ocat">Volumes</p>'+row('snd','vol','Son général','')+row('musOn','musV','Musique','')+'<p class="ocat">Effets sonores</p>'+row('ballsOn','ballsV','Balles et explosions','Pixels cassés, bombes, lancers')+row('uiOn','uiV','Interface','Boutons, achats, labo')+row('evtOn','evtV','Événements','Paliers, records, fusions, pixel doré');
   else if(optTab==='aff')h+='<p class="ocat">Fond et lumière</p>'+tg('rainbow','Fond des zones cassées','Teinte et effets des événements (à choisir dans Collection › Fonds)')+tg('glow','Halo d’obscurité','Lueur douce au bord de la zone visible')+'<p class="ocat">Effets</p>'+tg('parts','Particules','Éclats quand un pixel se brise')+tg('shake','Tremblement','Secousse et flash de l’explosion dorée')+tg('grid','Contour des pixels','Bordure visible quand on zoome');
   else if(optTab==='jeu')h+='<p class="ocat">Partie</p>'+tg('auto','Sauvegarde auto','Toutes les 30 secondes et en quittant')+'<p class="ocat">Aide</p><div class="mrow"><span><b>Guide du débutant</b></span><button class="mb sm" data-m="guide">Ouvrir</button></div>';
-  else h+='<p class="ocat">Sauvegardes</p><div class="mrow"><span><b>Gérer les sauvegardes</b></span><button class="mb sm" data-m="v:saves">Ouvrir</button></div><p class="ocat">Records</p><div class="mrow"><span><b>Effacer les records</b></span><button class="mb sm danger" data-m="v:rec">Effacer</button></div><p class="ocat">Tout recommencer</p><div class="mrow"><span><b>Réinitialisation complète</b><small>Partie, sauvegardes, records, cartes, succès, prestige et réglages</small></span><button class="mb sm danger" data-m="v:reset">Réinitialiser</button></div>';
+  else h+=(window.claude?'':'<p class="ocat">Mises à jour</p><div class="mrow"><span><b>Version '+VERSION+'</b><small>Vérifiée automatiquement au lancement</small></span><button class="mb sm" data-m="updchk">Rechercher</button></div>')+'<p class="ocat">Sauvegardes</p><div class="mrow"><span><b>Gérer les sauvegardes</b></span><button class="mb sm" data-m="v:saves">Ouvrir</button></div><p class="ocat">Records</p><div class="mrow"><span><b>Effacer les records</b></span><button class="mb sm danger" data-m="v:rec">Effacer</button></div><p class="ocat">Tout recommencer</p><div class="mrow"><span><b>Réinitialisation complète</b><small>Partie, sauvegardes, records, cartes, succès, prestige et réglages</small></span><button class="mb sm danger" data-m="v:reset">Réinitialiser</button></div>';
   h+='</div><button class="mb" data-m="v:main">Retour</button>'}
  else if(menuView==='cards')h+='<div class="opane coll">'+cardsTab()+'</div><button class="mb" data-m="v:main">Retour</button>';
  else if(menuView==='coll')h+=collHTML();
@@ -1783,6 +1800,7 @@ $('mbody').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(
  else if(a==='dd'){const key=v==='auto'?SAVEKEY:SLOTKEY(v);try{localStorage.removeItem(key);localStorage.removeItem(key+'_meta')}catch(err){}pendDel=null;toast('Sauvegarde supprimée');renderMenu()}
  else if(a==='l')loadKey(v==='auto'?SAVEKEY:SLOTKEY(v));
  else if(a==='new'){closeMenu();wipe()}
+ else if(a==='updchk'){checkUpdate(true)}
  else if(a==='fullreset'){try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('pixelbreaker'))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k));Storage.prototype.setItem=function(){}}catch(e){}toast('Tout a été effacé');setTimeout(()=>{try{location.reload()}catch(e){}},400)}
  else if(a==='clrrec'){REC={};saveRec();toast('Records effacés');menuView='opts';renderMenu()}
  else if(a==='th'){setTheme(v);renderMenu()}
@@ -1945,7 +1963,7 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.18.1';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.19.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 $('tCont').onclick=e=>{blackHole()};
 /* sortie du menu principal : l'écran d'accueil est aspiré par un trou noir, puis implosion qui fait apparaître le jeu */
 function blackHole(){const t=$('title');if(t.classList.contains('bhole'))return;

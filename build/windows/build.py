@@ -1,4 +1,5 @@
 """Construit OnePixelLess-Windows.zip (Neutralino 6.4.0, polices incluses, hors ligne).
+index.html = chargeur (loader.html) qui lance game.html ou la mise à jour téléchargée depuis GitHub.
 Usage, depuis build/windows : npm install && python3 build.py
 """
 import base64, json, os, re, shutil, subprocess, urllib.request, zipfile
@@ -30,7 +31,8 @@ html = re.sub(r'<link href="https://fonts.googleapis.com/css2[^>]*>', css, html)
 version = re.search(r"const VERSION='([\d.]+)'", html).group(1)
 shutil.rmtree('app', ignore_errors=True)
 os.makedirs('app/resources')
-open('app/resources/index.html', 'w', encoding='utf-8').write(html)
+open('app/resources/game.html', 'w', encoding='utf-8').write(html)
+shutil.copy('loader.html', 'app/resources/index.html')
 for f in ('logo.webp', 'studio.webp'):
     shutil.copy(os.path.join(ROOT, f), 'app/resources/')
 from PIL import Image

@@ -26,7 +26,20 @@ Développé par **VOLKITOX game studio**.
 | `index.html` | Le jeu complet (HTML, CSS, JavaScript) |
 | `logo.webp` | Logo du jeu |
 | `studio.webp` | Logo du studio (écran de démarrage) |
-| `build/windows/` | Script de compilation Windows (Neutralino) |
+| `build/windows/` | Compilation Windows (Neutralino) : `loader.html` lance la dernière version téléchargée, sinon le jeu livré |
+
+## Mises à jour automatiques
+
+Le jeu vérifie au lancement (puis toutes les 30 min) la version de `index.html` sur la branche `main` de ce dépôt.
+Si elle est plus récente, un bandeau « Mise à jour disponible » propose de redémarrer.
+
+Pour publier une mise à jour auprès des joueurs :
+
+1. Modifie `index.html` et augmente `const VERSION='x.y.z'`.
+2. Pousse sur `main`.
+
+C'est tout : la version Windows télécharge le nouveau jeu et le lance au redémarrage, sans réinstaller.
+Les sauvegardes sont conservées. Une nouvelle image (fichier `.webp` ajouté) demande en revanche un nouveau zip.
 
 ## Compiler la version Windows
 
