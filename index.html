@@ -758,10 +758,17 @@ html[data-lv="4"] #top,html[data-lv="4"] #bottom,html[data-lv="4"] .labwin,html[
 .ssub{font:700 clamp(12px,2.6vw,16px) var(--lb);color:#c98a6e;letter-spacing:.55em;margin-right:-.55em;text-transform:uppercase;animation:splIn .9s .45s cubic-bezier(.2,.8,.2,1) both}
 @keyframes splIn{from{opacity:0;transform:translateY(14px) scale(.94)}}
 @keyframes splOut{to{opacity:0;visibility:hidden}}
-.tlogo{margin:0;flex:0 0 auto;width:min(540px,44vw);aspect-ratio:560/520;background:var(--logo) center/contain no-repeat;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55));animation:lfloat 3.6s ease-in-out infinite alternate}
+.tleft{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 0 auto;max-height:100%}
+.tnotes{width:min(460px,40vw);max-height:min(250px,30vh);display:flex;flex-direction:column;background:rgba(10,10,20,.82);box-shadow:0 0 0 3px #3a3f66,0 14px 40px rgba(0,0,0,.45);padding:10px 4px 6px 14px}
+.tnotes h2{margin:0 0 6px;font:12px var(--px);color:var(--gold)}
+.tnl{overflow:auto;padding-right:10px;scrollbar-width:thin}
+.tnv{margin:0 0 8px}.tnv b{display:block;font:700 12px var(--lb);color:#9ad8ff}.tnv.cur b{color:#7cf0c8}
+.tnv em{font-style:normal;margin-left:6px;padding:1px 5px;background:#7cf0c8;color:#07080f;font-size:10px}
+.tnv ul{margin:2px 0 0;padding-left:16px;font-size:15px;line-height:1.25;color:#d6daf5}
+.tlogo{margin:0;flex:0 0 auto;width:min(440px,36vw);aspect-ratio:560/520;background:var(--logo) center/contain no-repeat;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55));animation:lfloat 3.6s ease-in-out infinite alternate}
 @keyframes lfloat{to{transform:translateY(-10px) scale(1.015)}}
 #title{gap:clamp(12px,4vw,56px)}
-@media (max-width:900px){#title{flex-direction:column;justify-content:flex-start;overflow:auto}.tlogo{width:min(280px,72vw)}}
+@media (max-width:900px){#title{flex-direction:column;justify-content:flex-start;overflow:auto}.tlogo{width:min(280px,72vw)}.tleft{display:contents}#title .tbox,#title .tlogo,.tnotes{flex-shrink:0}.tnotes{order:3;width:min(470px,92vw);max-height:none}}
 @media (prefers-reduced-motion:reduce){.tlogo{animation:none}}
 #top h1.hlogo{width:72px;height:66px;margin:-4px 0;background:var(--logo) center/contain no-repeat;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
 .mwin h2.mlogo{width:140px;aspect-ratio:560/520;margin:-6px auto 0;background:var(--logo) center/contain no-repeat}
@@ -780,7 +787,7 @@ html[data-lv="4"] #top,html[data-lv="4"] #bottom,html[data-lv="4"] .labwin,html[
 </div>
 <div id="splash" role="img" aria-label="VOLKITOX game studio"><div class="spin"><div class="sbadge"><img src="studio.webp" alt=""></div><div class="sname">VOLKITOX</div><div class="ssub">game studio</div></div></div>
 <div id="title">
-  <h1 class="tlogo" aria-label="One Pixel Less"></h1>
+  <div class="tleft"><h1 class="tlogo" aria-label="One Pixel Less"></h1><section id="tnotes" class="tnotes" aria-label="Notes de mise à jour"></section></div>
   <div class="tbox">
     <div class="beta" aria-label="Version bêta"><span>BÊTA</span></div>
     <div id="tmain" class="mlist">
@@ -1990,7 +1997,21 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.21.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.22.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+/* ---------- notes de mise à jour (écran titre) ---------- */
+const NOTES=[
+ ['2.22.0',['Notes de mise à jour affichées sur l’écran titre']],
+ ['2.21.0',['Défis : 12 types différents, à réussir en temps limité','Récompenses selon la difficulté du défi','Nouveaux défis : coups critiques, zones à ouvrir, fusion, pixel spécial, pixel doré…']],
+ ['2.20.0',['Mini-carte : reste appuyé et glisse pour déplacer la vue','Touche M pour replier ou déplier la mini-carte']],
+ ['2.19.0',['Mises à jour automatiques depuis GitHub (version Windows)']],
+ ['2.18.1',['Correctif : l’écran VOLKITOX ne reste plus bloqué avec les animations réduites']],
+ ['2.18.0',['Écran de démarrage VOLKITOX game studio']],
+ ['2.17.0',['Réinitialisation complète dans Options › Données']],
+ ['2.16.0',['Rééquilibrage complet de la progression','Phase finale : les balles traquent les derniers pixels','Corrections d’affichage, surtout sur mobile']]];
+function renderNotes(){const el=document.getElementById('tnotes');if(!el)return;let seen='';try{seen=localStorage.getItem('pixelbreaker_seenver')||''}catch(e){}
+ el.innerHTML='<h2>Nouveautés</h2><div class="tnl">'+NOTES.map(([v,L],i)=>`<div class="tnv${i===0?' cur':''}"><b>v${v}${i===0&&seen!==v?' <em>Nouveau</em>':''}</b><ul>${L.map(t=>'<li>'+t+'</li>').join('')}</ul></div>`).join('')+'</div>';
+ try{localStorage.setItem('pixelbreaker_seenver',NOTES[0][0])}catch(e){}}
+renderNotes();
 $('tCont').onclick=e=>{blackHole()};
 /* sortie du menu principal : l'écran d'accueil est aspiré par un trou noir, puis implosion qui fait apparaître le jeu */
 function blackHole(){const t=$('title');if(t.classList.contains('bhole'))return;
