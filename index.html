@@ -846,6 +846,43 @@ html[data-lv="4"] #top,html[data-lv="4"] #bottom,html[data-lv="4"] .labwin,html[
 @media (max-width:1100px){#top .info{display:none}}
 @media (max-width:820px){#top{gap:4px 8px;padding:8px}#top h1,#top .rb{display:none}#top .sbox{flex:1}#top .sbox label{font-size:11px}#top .sbox b{font-size:11px}#top .prog{order:9;flex-basis:100%}.topbtns{gap:10px}.topbtns button,#recBox summary{padding:0 8px;font-size:11px}#bottom{height:40vh}#shop .card{width:280px}#recs{position:fixed;left:8px;right:8px;top:64px;width:auto}#launch{gap:6px;padding:6px}#launch .chip{height:30px;padding:0 6px;font-size:10px}}
 @media (max-width:820px){#app{flex-direction:column;overflow:hidden;width:100%}.tag{display:none}.head{padding:12px 14px}#stage{height:52vh;flex:none}.minibox{width:130px}.minibox.off{width:auto}#hover{max-width:calc(100% - 190px);font-size:17px}.head h1{font-size:15px}.sbox b{font-size:12px}.ctl{gap:8px}.ctl button{font-size:12px;padding:0 7px}}
+/* ---------- v2.25 : refonte du panneau du bas ---------- */
+#bottom{height:292px}
+#shop{grid-template-columns:200px minmax(0,1fr) minmax(0,430px);gap:18px;padding:16px 18px 12px}
+#shop .sh-h{font-size:12px;padding:0 4px 2px}
+#shop .bchips{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px;padding:14px 12px 12px}
+#shop .bchip{height:62px;gap:12px;padding:0 12px 0 10px;--bc:#3a3f66;background:linear-gradient(180deg,rgba(30,33,62,.98),rgba(16,18,36,.98))}
+#shop .bchip .bico{width:30px;height:30px;flex:none;border-radius:50%;background:radial-gradient(circle at 34% 32%,rgba(255,255,255,.85) 0 14%,rgba(255,255,255,0) 16%),radial-gradient(circle at 60% 70%,rgba(0,0,0,0) 45%,rgba(0,0,0,.35) 75%),var(--c);box-shadow:0 0 12px var(--c),0 0 0 2px rgba(0,0,0,.55)}
+#shop .bchip .bico.gc{display:flex;align-items:center;justify-content:center;border-radius:0;background:#3a2e08;box-shadow:0 0 0 2px #c98a12,0 0 10px rgba(255,210,63,.45)}#shop .bchip .bico.gc .coin{width:14px;height:14px}
+#shop .bchip .bn{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;overflow:visible;white-space:normal;font:inherit;text-transform:none}
+#shop .bchip .bn b{font:700 13px/1 var(--lb);text-transform:uppercase;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shop .bchip .bn small{display:flex;align-items:center;gap:5px;font:17px/1 var(--tx);color:var(--mut);white-space:nowrap}
+#shop .bchip .bn small em{font:inherit;color:var(--acc)}#shop .bchip .bn small .coin{width:10px;height:10px}
+#shop .bchip.locked .bico{filter:grayscale(.85) brightness(.7);box-shadow:0 0 0 2px rgba(0,0,0,.55)}#shop .bchip.locked .bn b{color:var(--mut)}#shop .bchip.locked .bn small{color:var(--gold)}
+#shop .bchip.gains .bn small em{color:var(--gold)}
+#shop .bchip.sel{--bc:var(--gold);background:linear-gradient(180deg,#3a3212,#221d0b)}
+#shop .bchip .ab{position:absolute;bottom:-8px;right:8px;font:8px var(--px);padding:3px 4px;box-shadow:0 0 0 2px #07080f}
+#shop .bchip.can::after{content:"AMÉLIORER";top:-10px;right:8px;width:auto;height:auto;padding:4px 6px 3px;font:8px/1 var(--px);color:#07130a;background:var(--grn);box-shadow:0 0 0 2px #07080f,0 0 10px rgba(155,225,93,.7);animation:canBob .9s steps(2) infinite alternate}
+#shop .bchip.locked.can::after{content:"DÉBLOQUER";color:#1a1205;background:var(--gold);box-shadow:0 0 0 2px #07080f,0 0 12px rgba(255,210,63,.8)}
+#shop .bchip.can{--bc:#5f8a45}#shop .bchip.locked.can{--bc:#b8901f}#shop .bchip.sel.can{--bc:var(--gold)}
+@keyframes canBob{to{transform:translateY(-2px)}}
+#shop .sh-lab .labbtn.lab2{gap:7px;padding:12px 10px}
+#shop .sh-lab .lab2 .flask{width:58px;height:58px}
+#shop .sh-lab .lab2 .lt1{font-size:16px}#shop .sh-lab .lab2 .lt2{font-size:12px}
+#shop .sh-lab .lab2 .lprog{height:10px}#shop .sh-lab .lab2 .lt3{font-size:17px}
+#shop .sh-lab .lab2 em.ls{margin-top:2px;padding:5px 7px 4px;font:700 11px/1.1 var(--lb);text-transform:uppercase;color:var(--mut);background:rgba(0,0,0,.35)}
+#shop .sh-lab .lab2 em.ls.ok{color:#07130a;background:var(--grn);box-shadow:0 0 10px rgba(155,225,93,.6)}
+#shop .sh-lab .lab2 em.ls.new{color:#1a1205;background:var(--gold);box-shadow:0 0 12px rgba(255,210,63,.7)}
+#shop .sh-det.card{padding:12px 14px;gap:4px}
+#shop .sh-det .ct{gap:12px}#shop .sh-det .ct b{font:700 16px var(--lb);text-transform:uppercase}
+#shop .sh-det .ct .dot{width:26px;height:26px;border-radius:50%;box-shadow:0 0 12px currentColor,0 0 0 2px rgba(0,0,0,.55);background-image:radial-gradient(circle at 34% 32%,rgba(255,255,255,.85) 0 14%,rgba(255,255,255,0) 16%)!important}
+#shop .sh-det .ct .cnt{margin-left:auto;font:13px var(--px);color:var(--acc)}
+#shop .sh-det .cd{font-size:18px;color:#b9bedf}
+#shop .sh-det .cs{font-size:18px;color:#e2e6ff;margin-bottom:8px}#shop .sh-det .cs b{color:var(--gold);font-weight:400}
+#shop .buy{min-height:46px;font-size:13px}#shop .buy em{font-size:19px}
+@media (max-width:1050px){#shop{grid-template-columns:170px minmax(0,1fr) minmax(0,360px)}#shop .bchips{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+@media (max-width:820px){#bottom{height:46vh}#shop{grid-template-columns:minmax(0,1fr)}#shop .bchips{max-height:200px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:12px 8px 8px}#shop .bchip{height:54px;gap:9px;padding:0 8px}#shop .bchip .bico{width:24px;height:24px}#shop .bchip .bn b{font-size:11px}#shop .bchip .bn small{font-size:15px}#shop .bchip.can::after{font-size:7px;right:4px}#shop .sh-lab .lab2 .flask{width:36px;height:36px}#shop .sh-lab .lab2 em.ls{margin-left:auto;margin-top:0}}
+@media (max-width:820px){#zsl{display:none}#zbar{top:10px;transform:none}}
 </style>
 <section id="bottom" aria-label="Balles et laboratoire"><div id="shop"></div></section>
 </div>
@@ -1581,9 +1618,9 @@ function buildShop(){
   chipActs[T.id]=ks});
  add('mult',()=>5000*Math.pow(9,S.mult),()=>{S.mult++});chipActs.gains=['mult'];
  const disc=TYPES.filter(T=>S.has[T.id]).length,tot=TYPES.length;
- const lab=`<button class="labbtn lab2${nf?' hot':''}" data-act="lab" aria-label="Ouvrir le laboratoire de fusion"><svg class="flask" viewBox="0 0 16 16" aria-hidden="true"><g class="gl"><rect x="6" y="1" width="4" height="1"/><rect x="6" y="2" width="1" height="4"/><rect x="9" y="2" width="1" height="4"/><rect x="5" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="5"/><rect x="12" y="8" width="1" height="5"/><rect x="4" y="13" width="8" height="1"/></g><g class="liq"><rect x="5" y="8" width="6" height="1"/><rect x="4" y="9" width="8" height="4"/></g><rect class="sh" x="5" y="10" width="1" height="2"/><rect class="bb b1" x="7" y="9" width="1" height="1"/><rect class="bb b2" x="9" y="10" width="1" height="1"/><rect class="bb b3" x="6" y="11" width="1" height="1"/></svg><span class="lt1">Labo</span><small class="lt2">de fusion</small><div class="lprog" title="${disc} balles découvertes sur ${tot}"><i style="width:${(disc/tot*100).toFixed(1)}%"></i></div><small class="lt3">${disc}/${tot} découvertes</small><em>${nr?nr+' à découvrir !':nf?nf+' fusion'+(nf>1?'s':'')+' prête'+(nf>1?'s':''):'Aucune fusion prête'}</em>${nf?`<b class="badge" aria-label="${nf} fusions possibles">${nf}</b>`:''}</button>`;
- const chips=vis.map(T=>{const st=S.t[T.id],lk=!S.has[T.id];return`<button class="bchip${lk?' locked':''}${shopSel===T.id?' sel':''}" data-sel="${T.id}" title="${T.name}"><i style="background:${T.color}"></i><span>${T.name}</span>${!lk&&st.b?`<b class="ab" title="${st.b} balle${st.b>1?'s':''} bonus reçue${st.b>1?'s':''}">+${st.b}</b>`:''}<em>${lk?fmt(T.cost):st.l+'/'+st.n}</em></button>`}).join('')
-  +`<button class="bchip gains${shopSel==='gains'?' sel':''}" data-sel="gains" title="Multiplicateur de gains"><i class="coin"></i><span>Gains</span><em>×${fmt(MULT)}</em></button>`;
+ const lab=`<button class="labbtn lab2${nf?' hot':''}" data-act="lab" aria-label="Ouvrir le laboratoire de fusion"><svg class="flask" viewBox="0 0 16 16" aria-hidden="true"><g class="gl"><rect x="6" y="1" width="4" height="1"/><rect x="6" y="2" width="1" height="4"/><rect x="9" y="2" width="1" height="4"/><rect x="5" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="5"/><rect x="12" y="8" width="1" height="5"/><rect x="4" y="13" width="8" height="1"/></g><g class="liq"><rect x="5" y="8" width="6" height="1"/><rect x="4" y="9" width="8" height="4"/></g><rect class="sh" x="5" y="10" width="1" height="2"/><rect class="bb b1" x="7" y="9" width="1" height="1"/><rect class="bb b2" x="9" y="10" width="1" height="1"/><rect class="bb b3" x="6" y="11" width="1" height="1"/></svg><span class="lt1">Labo</span><small class="lt2">de fusion</small><div class="lprog" title="${disc} balles découvertes sur ${tot}"><i style="width:${(disc/tot*100).toFixed(1)}%"></i></div><small class="lt3">${disc}/${tot} découvertes</small><em class="ls${nr?' new':nf?' ok':''}">${nr?nr+' à découvrir !':nf?nf+' fusion'+(nf>1?'s':'')+' prête'+(nf>1?'s':''):'Aucune fusion prête'}</em>${nf?`<b class="badge" aria-label="${nf} fusions possibles">${nf}</b>`:''}</button>`;
+ const chips=vis.map(T=>{const st=S.t[T.id],lk=!S.has[T.id];return`<button class="bchip${lk?' locked':''}${shopSel===T.id?' sel':''}" data-sel="${T.id}" title="${T.name}"><i class="bico" style="--c:${T.color}"></i><span class="bn"><b>${T.name}</b><small>${lk?`<i class="coin"></i>${fmt(T.cost)}`:`<em>${st.l}/${st.n}</em> en jeu`}</small></span>${!lk&&st.b?`<b class="ab" title="${st.b} balle${st.b>1?'s':''} bonus reçue${st.b>1?'s':''}">+${st.b}</b>`:''}</button>`}).join('')
+  +`<button class="bchip gains${shopSel==='gains'?' sel':''}" data-sel="gains" title="Multiplicateur de gains"><i class="bico gc"><i class="coin"></i></i><span class="bn"><b>Gains</b><small><em>×${fmt(MULT)}</em> par pixel</small></span></button>`;
  let d;
  if(shopSel==='gains')d=`<div class="ct"><i class="coin"></i><b>Gains</b><span class="cnt">×${fmt(MULT)}</span></div><div class="cd">Chaque pixel rapporte ses points de vie d’origine, multipliés.</div><div class="btns">${btn('mult','Multiplicateur ×1,5',1)}</div>`;
  else{const T=TYPES[TI[shopSel]],st=S.t[T.id],lk=!S.has[T.id];
@@ -2099,9 +2136,10 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.24.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.25.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.25.0',['Refonte du panneau du bas : balles plus grandes et plus lisibles','Étiquette claire « Améliorer » ou « Débloquer » sur les balles achetables','Labo de fusion plus lisible, état des fusions bien visible']],
  ['2.24.0',['Thèmes visuels : Rétro, Néon, Sombre, Monochrome (Options › Affichage)','Skins de balles à débloquer (Collection › Skins)','Galerie des pixels spéciaux découverts (Collection › Pixels)','Histoire : 11 fragments à débloquer au fil des paliers','Événements saisonniers : Noël, Halloween et anniversaire du jeu','Récapitulatif animé en fin de partie']],
  ['2.23.2',['Boîte à idées : message clair quand GitHub ne répond pas, dernière liste gardée en mémoire']],
  ['2.23.1',['Boîte à idées : correction de l’affichage (panneau vide, clignotement)']],
