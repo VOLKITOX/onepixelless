@@ -883,6 +883,41 @@ html[data-lv="4"] #top,html[data-lv="4"] #bottom,html[data-lv="4"] .labwin,html[
 @media (max-width:1050px){#shop{grid-template-columns:170px minmax(0,1fr) minmax(0,360px)}#shop .bchips{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
 @media (max-width:820px){#bottom{height:46vh}#shop{grid-template-columns:minmax(0,1fr)}#shop .bchips{max-height:200px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:12px 8px 8px}#shop .bchip{height:54px;gap:9px;padding:0 8px}#shop .bchip .bico{width:24px;height:24px}#shop .bchip .bn b{font-size:11px}#shop .bchip .bn small{font-size:15px}#shop .bchip.can::after{font-size:7px;right:4px}#shop .sh-lab .lab2 .flask{width:36px;height:36px}#shop .sh-lab .lab2 em.ls{margin-left:auto;margin-top:0}}
 @media (max-width:820px){#zsl{display:none}#zbar{top:10px;transform:none}}
+/* ---------- v2.26 : tri des balles, labo en lignes ---------- */
+#shop .sh-h{align-items:center}
+#shop .srt{margin-left:auto;display:flex;align-items:center;gap:8px;font:700 11px var(--lb);text-transform:uppercase;color:#e6e9ff;text-shadow:none}
+#shop .srt select{height:26px;padding:0 6px;font:17px var(--tx);color:#fff;background:#12142a;border:0;box-shadow:0 0 0 2px #3a3f66;cursor:pointer}
+#shop .srt select:hover,#shop .srt select:focus-visible{box-shadow:0 0 0 2px var(--gold);outline:0}
+#shop .bchip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--rc,transparent)}
+.labwin .shtop h4 small{margin-left:10px;font:17px var(--tx);color:var(--mut)}
+#treeIn .pgrid.rows{display:flex;flex-direction:column;gap:12px}
+#treeIn .node.fr{position:relative;left:auto;top:auto;width:auto;height:auto;display:grid;grid-template-columns:auto minmax(0,1fr) 200px;align-items:center;gap:18px;padding:12px 14px 12px 20px;cursor:default;touch-action:auto;text-align:left;background:rgba(16,18,34,.95);--bc:#3a3f66;box-shadow:0 -3px 0 0 var(--bc),0 3px 0 0 var(--bc),-3px 0 0 0 var(--bc),3px 0 0 0 var(--bc)}
+#treeIn .node.fr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--rc)}
+#treeIn .node.fr.ok{--bc:var(--grn);background:linear-gradient(90deg,rgba(28,54,30,.96),rgba(16,18,34,.96) 65%)}
+#treeIn .node.fr.myst{background:rgba(12,13,26,.9)}#treeIn .node.fr.myst .finf,#treeIn .node.fr.myst .frec{opacity:.6}
+#treeIn .frec{display:flex;align-items:flex-start;gap:8px}
+#treeIn .frec>em{align-self:center;margin-top:-18px;font:14px var(--px);font-style:normal;color:var(--mut)}
+#treeIn .fi,#treeIn .fo{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;text-align:center}
+#treeIn .fo{width:auto;align-self:center;margin-top:-18px}
+#treeIn .fi i,#treeIn .fo i{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font:11px var(--px);font-style:normal;color:var(--mut);background:radial-gradient(circle at 34% 32%,rgba(255,255,255,.8) 0 14%,rgba(255,255,255,0) 16%),var(--c);box-shadow:0 0 10px var(--c),0 0 0 2px rgba(0,0,0,.55)}
+#treeIn .fo i{width:40px;height:40px}
+#treeIn .fi b{font:700 11px/1.1 var(--lb);text-transform:uppercase;color:#e6e9ff}
+#treeIn .fi small{font:16px/1 var(--tx);color:var(--pink)}#treeIn .fi.ok small{color:var(--grn)}
+#treeIn .fi.q i,#treeIn .fo.q i{background:#1b1d33;box-shadow:inset 0 0 0 2px #3a3f66}
+#treeIn .finf{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-width:0}
+#treeIn .finf .nm{font:14px/1.3 var(--px);color:#fff}
+#treeIn .finf .rt{font:700 11px var(--lb);text-transform:uppercase;color:var(--rc)}
+#treeIn .finf .own{font:700 11px var(--lb);text-transform:uppercase;color:var(--acc)}
+#treeIn .finf .nw{font:700 10px var(--lb);text-transform:uppercase;color:#1a1205;background:var(--gold);padding:2px 5px}
+#treeIn .finf small{flex-basis:100%;font-size:18px;line-height:1.15;color:#b9bedf}
+#treeIn .fact{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+#treeIn .fc{display:flex;align-items:center;justify-content:center;gap:6px;font:20px var(--tx);color:var(--pink)}#treeIn .fc.ok{color:var(--gold)}
+#treeIn .fc .cn{width:10px;height:10px;background:var(--gold);box-shadow:inset -2px -2px 0 var(--gold2)}
+#treeIn .fst{font:17px/1.15 var(--tx);color:var(--mut);text-align:center}
+#treeIn .fr .buyf{width:100%;color:#07130a;background:var(--grn);box-shadow:inset 0 -4px 0 rgba(0,0,0,.3)}
+#treeIn .node.lc>i{border-radius:50%;background-image:radial-gradient(circle at 34% 32%,rgba(255,255,255,.8) 0 14%,rgba(255,255,255,0) 16%)!important}
+@media (max-width:820px){.lg1{grid-template-columns:1fr 1fr!important;gap:8px!important}#treeIn .node.lc{min-height:0;padding:6px 8px}#treeIn .node.lc small{display:none}}
+@media (max-width:820px){#treeIn .node.fr{grid-template-columns:1fr;gap:10px;padding-left:16px}#treeIn .fi{width:70px}#treeIn .fact{flex-direction:row;align-items:center;justify-content:space-between}#treeIn .fr .buyf{width:auto}.labwin .shtop h4 small{display:block;margin:4px 0 0}}
 </style>
 <section id="bottom" aria-label="Balles et laboratoire"><div id="shop"></div></section>
 </div>
@@ -1619,7 +1654,7 @@ function buildShop(){
  add('mult',()=>5000*Math.pow(9,S.mult),()=>{S.mult++});chipActs.gains=['mult'];
  const disc=TYPES.filter(T=>S.has[T.id]).length,tot=TYPES.length;
  const lab=`<button class="labbtn lab2${nf?' hot':''}" data-act="lab" aria-label="Ouvrir le laboratoire de fusion"><svg class="flask" viewBox="0 0 16 16" aria-hidden="true"><g class="gl"><rect x="6" y="1" width="4" height="1"/><rect x="6" y="2" width="1" height="4"/><rect x="9" y="2" width="1" height="4"/><rect x="5" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="5"/><rect x="12" y="8" width="1" height="5"/><rect x="4" y="13" width="8" height="1"/></g><g class="liq"><rect x="5" y="8" width="6" height="1"/><rect x="4" y="9" width="8" height="4"/></g><rect class="sh" x="5" y="10" width="1" height="2"/><rect class="bb b1" x="7" y="9" width="1" height="1"/><rect class="bb b2" x="9" y="10" width="1" height="1"/><rect class="bb b3" x="6" y="11" width="1" height="1"/></svg><span class="lt1">Labo</span><small class="lt2">de fusion</small><div class="lprog" title="${disc} balles découvertes sur ${tot}"><i style="width:${(disc/tot*100).toFixed(1)}%"></i></div><small class="lt3">${disc}/${tot} découvertes</small><em class="ls${nr?' new':nf?' ok':''}">${nr?nr+' à découvrir !':nf?nf+' fusion'+(nf>1?'s':'')+' prête'+(nf>1?'s':''):'Aucune fusion prête'}</em>${nf?`<b class="badge" aria-label="${nf} fusions possibles">${nf}</b>`:''}</button>`;
- const chips=vis.map(T=>{const st=S.t[T.id],lk=!S.has[T.id];return`<button class="bchip${lk?' locked':''}${shopSel===T.id?' sel':''}" data-sel="${T.id}" title="${T.name}"><i class="bico" style="--c:${T.color}"></i><span class="bn"><b>${T.name}</b><small>${lk?`<i class="coin"></i>${fmt(T.cost)}`:`<em>${st.l}/${st.n}</em> en jeu`}</small></span>${!lk&&st.b?`<b class="ab" title="${st.b} balle${st.b>1?'s':''} bonus reçue${st.b>1?'s':''}">+${st.b}</b>`:''}</button>`}).join('')
+ const chips=sortBalls(vis).map(T=>{const st=S.t[T.id],lk=!S.has[T.id];return`<button class="bchip${lk?' locked':''}${shopSel===T.id?' sel':''}" data-sel="${T.id}" title="${T.name}${T.rar?' · '+rarOf(T).n:''}" style="--rc:${T.rar?rarOf(T).c:'transparent'}"><i class="bico" style="--c:${T.color}"></i><span class="bn"><b>${T.name}</b><small>${lk?`<i class="coin"></i>${fmt(T.cost)}`:`<em>${st.l}/${st.n}</em> en jeu`}</small></span>${!lk&&st.b?`<b class="ab" title="${st.b} balle${st.b>1?'s':''} bonus reçue${st.b>1?'s':''}">+${st.b}</b>`:''}</button>`}).join('')
   +`<button class="bchip gains${shopSel==='gains'?' sel':''}" data-sel="gains" title="Multiplicateur de gains"><i class="bico gc"><i class="coin"></i></i><span class="bn"><b>Gains</b><small><em>×${fmt(MULT)}</em> par pixel</small></span></button>`;
  let d;
  if(shopSel==='gains')d=`<div class="ct"><i class="coin"></i><b>Gains</b><span class="cnt">×${fmt(MULT)}</span></div><div class="cd">Chaque pixel rapporte ses points de vie d’origine, multipliés.</div><div class="btns">${btn('mult','Multiplicateur ×1,5',1)}</div>`;
@@ -1628,11 +1663,16 @@ function buildShop(){
   if(lk)d+=`<div class="btns">${btn('u_'+T.id,'Débloquer',1)}</div>`;
   else d+=`<div class="cs">Dégâts <b>${fmt(dmgOf(T))}</b> · Vitesse <b>${spdOf(T).toFixed(0)}</b> px/s${T.xn?` · ${T.xn} <b>${xLabel(T)}</b>`:''}${mastTxt(T)}</div><div class="btns${T.xn?' b5':''}">${btn('n_'+T.id,'+1 balle')}${btn('d_'+T.id,'Dégâts ×1,6')}${btn('s_'+T.id,'Vitesse +7,5 %')}${T.xn?btn('x_'+T.id,T.xn+' +1'):''}${autoCase(T)}</div>`}
  const oc=shopEl.querySelector('.bchips'),sc=oc?oc.scrollTop:0;
- shopEl.innerHTML=`<div class="sh-lab">${lab}</div><div class="sh-list"><div class="sh-h">Balles</div><div class="bchips">${chips}</div></div><div class="sh-det card">${d}</div>`;
+ shopEl.innerHTML=`<div class="sh-lab">${lab}</div><div class="sh-list"><div class="sh-h">Balles<label class="srt">Trier<select data-srt aria-label="Trier les balles">${SORTS.map(([k,l])=>`<option value="${k}"${(OPT.bsort||'def')===k?' selected':''}>${l}</option>`).join('')}</select></label></div><div class="bchips">${chips}</div></div><div class="sh-det card">${d}</div>`;
  shopEl.querySelector('.bchips').scrollTop=sc;
 }
 const fuseKey=()=>TYPES.map(T=>T.p&&canFuse(T)?1:0).join('');
 function shopSig(){return JSON.stringify([S.t,S.has,S.mult,S.goldFound,fuseKey(),shopSel,S.auto||0])}
+const SORTS=[['def','Par défaut'],['rar','Rareté'],['pow','Puissance'],['tier','Niveau'],['qty','Nombre'],['name','Nom']];
+function sortBalls(v){const k=OPT.bsort||'def';if(k==='def')return v;const pw=T=>{try{return dmgOf(T)*spdOf(T)}catch(e){return 0}},tr=T=>T.tier||1,
+ f={rar:(a,b)=>rarOf(b).k-rarOf(a).k||tr(b)-tr(a),pow:(a,b)=>pw(b)-pw(a),tier:(a,b)=>tr(b)-tr(a)||rarOf(b).k-rarOf(a).k,qty:(a,b)=>S.t[b.id].n-S.t[a.id].n,name:(a,b)=>a.name.localeCompare(b.name,'fr')}[k]||(()=>0);
+ return[...v].sort((a,b)=>(!S.has[a.id])-(!S.has[b.id])||f(a,b))}
+shopEl.addEventListener('change',e=>{if(e.target.matches('[data-srt]')){OPT.bsort=e.target.value;saveOpt();refreshShop(true)}});
 function buyAct(k,n){const a=actions[k];if(!a||(a.max&&a.max()))return false;const c=a.cost();if(S.money<c){if(!n)uiDeny();return false}S.money-=c;if(n%3===0)uiBuy();else metaEvt('buy');a.buy();recalc();syncBalls();refreshShop(true);buildLaunch();return true}
 let HOLD=null,holdDone=false;
 function holdStop(){if(HOLD){clearTimeout(HOLD.t);if(HOLD.n>1)toast(HOLD.n+' achats');HOLD=null}}
@@ -1721,17 +1761,16 @@ function buildLab(){
  // vitrine des fusions
  const rec=TYPES.filter(T=>T.p&&T.id!=='golden'),L={ok:[],soon:[],myst:[]};
  rec.forEach(R=>{const st=nodeState(R);if(st==='hidden')L.myst.push(R);else if(canFuse(R))L.ok.push(R);else L.soon.push(R)});
- const bar=(v,t,lab,col)=>{const p=Math.min(1,v/t);return`<span class="rq${p>=1?' done':''}"><span class="rl">${lab}</span><span class="rb"><i style="width:${(p*100).toFixed(0)}%;${col?'background:'+col:''}"></i></span></span>`};
+ const ing=(T,need,have)=>`<span class="fi${have>=need?' ok':''}" title="${need} × ${T.name} (tu en as ${have})"><i style="--c:${T.color}"></i><b>${need}× ${T.name}</b><small>${have>=need?'✓ '+have:have+' / '+need}</small></span>`;
  const prod=(R,kind)=>{const ra=rarOf(R);
-  if(kind==='myst'){const k=R.p.filter(p=>S.has[p]).map(p=>TYPES[TI[p]]);return`<div class="node rc pc myst r-${R.rar||'com'}" data-id="${R.id}"><span class="rib">${ra.n}</span><span class="pic"><i>?</i></span><b class="nm">???</b><small class="ds">${k.length?'Un mélange avec <b style="color:'+k[0].color+'">'+k[0].name+'</b>… il te manque l’autre ingrédient.':'Fusion encore inconnue.'}</small></div>`}
-  const A=TYPES[TI[R.p[0]]],B=TYPES[TI[R.p[1]]],need=NEED[R.tier],c=fcost(R),cnd=condTxt(R);
-  return`<div class="node rc pc ${kind}${S.has[R.id]?' known':''} r-${R.rar||'com'}" data-id="${R.id}" data-a="${A.id}" data-b="${B.id}" style="--c:${R.color}"><span class="rib">${ra.n}</span>${S.has[R.id]?'<span class="kn">Déjà obtenue ×'+S.t[R.id].n+'</span>':'<span class="kn new">Nouveau !</span>'}<span class="pic"><i></i></span><b class="nm">${R.name}</b><small class="ds">${R.desc}</small>
-   <span class="rqs">${bar(S.t[A.id].n,need,`<i style="background:${A.color}"></i>${need} ${A.name}`,A.color)}${bar(S.t[B.id].n,need,`<i style="background:${B.color}"></i>${need} ${B.name}`,B.color)}${bar(S.money,c,`<i class="cn"></i>${fmt(c)}`,'#ffd84a')}${cnd.map(x=>`<span class="rq cnd${x[1]?' done':''}"><span class="rl">${x[1]?'✓':'✕'} ${x[0]}</span></span>`).join('')}</span>
-   ${kind==='ok'?`<button class="cta buyf" data-fuse="${R.id}">Acheter</button>`:'<span class="cta">Pas encore</span>'}</div>`};
- const tabs=[['all','Tout',L.ok.length+L.soon.length+L.myst.length],['ok','Disponibles',L.ok.length],['soon','Bientôt',L.soon.length],['myst','Mystères',L.myst.length]];
+  if(kind==='myst'){const k=R.p.filter(p=>S.has[p]).map(p=>TYPES[TI[p]]);return`<div class="node fr myst" data-id="${R.id}" style="--rc:${ra.c}"><div class="frec">${k[0]?`<span class="fi"><i style="--c:${k[0].color}"></i><b>${k[0].name}</b></span>`:'<span class="fi q"><i>?</i><b>???</b></span>'}<em>+</em><span class="fi q"><i>?</i><b>???</b></span><em>=</em><span class="fo q"><i>?</i></span></div><div class="finf"><b class="nm">???</b><span class="rt">${ra.n}</span><small>${k.length?'Se mélange avec '+k[0].name+'. Il te manque l’autre ingrédient.':'Fusion encore inconnue.'}</small></div><div class="fact"><span class="fst">Mystère</span></div></div>`}
+  const A=TYPES[TI[R.p[0]]],B=TYPES[TI[R.p[1]]],need=NEED[R.tier],c=fcost(R),cnd=condTxt(R),ha=S.t[A.id].n,hb=S.t[B.id].n,okc=S.money>=c,miss=[];
+  if(ha<need)miss.push((need-ha)+' '+A.name);if(hb<need)miss.push((need-hb)+' '+B.name);if(!okc)miss.push(fmt(c-S.money)+' pièces');cnd.forEach(x=>{if(!x[1])miss.push(x[0].charAt(0).toLowerCase()+x[0].slice(1))});
+  return`<div class="node fr ${kind}" data-id="${R.id}" data-a="${A.id}" data-b="${B.id}" style="--c:${R.color};--rc:${ra.c}"><div class="frec">${ing(A,need,ha)}<em>+</em>${ing(B,need,hb)}<em>=</em><span class="fo"><i style="--c:${R.color}"></i></span></div><div class="finf"><b class="nm" style="color:${R.color}">${R.name}</b><span class="rt">${ra.n} · T${R.tier}</span>${S.has[R.id]?`<span class="own">Possédée ×${S.t[R.id].n}</span>`:'<span class="nw">Nouvelle</span>'}<small>${R.desc}</small></div><div class="fact"><span class="fc${okc?' ok':''}"><i class="cn"></i>${fmt(c)}</span>${kind==='ok'?`<button class="cta buyf" data-fuse="${R.id}">Fusionner</button>`:`<span class="fst">Il manque : ${miss.join(', ')}</span>`}</div></div>`};
+ const tabs=[['all','Tout',L.ok.length+L.soon.length+L.myst.length],['ok','Prêtes',L.ok.length],['soon','Bientôt',L.soon.length],['myst','Mystères',L.myst.length]];
  const list=(labF==='all'||labF==='ok'?L.ok.map(R=>prod(R,'ok')):[]).concat(labF==='all'||labF==='soon'?L.soon.map(R=>prod(R,'soon')):[]).concat(labF==='all'||labF==='myst'?L.myst.map(R=>prod(R,'myst')):[]).join('');
  const ti=$('treeIn');ti.style.width='';ti.style.height='';
- ti.innerHTML=`<div class="lcols"><section class="ls inv"><h4>Tes balles</h4><div class="lg1">${inv}</div></section><section class="ls shop"><div class="shtop"><h4>Vitrine des fusions</h4><div class="ftabs">${tabs.map(([k,l,n])=>`<button class="ftab${labF===k?' on':''}${k==='ok'&&n?' hot':''}" data-lf="${k}">${l} <span>${n}</span></button>`).join('')}</div></div><div class="pgrid">${list||'<p class="mut empty">Rien ici pour l’instant.</p>'}</div></section></div>`;
+ ti.innerHTML=`<div class="lcols"><section class="ls inv"><h4>Tes balles</h4><div class="lg1">${inv}</div></section><section class="ls shop"><div class="shtop"><h4>Fusions <small>${TYPES.filter(T=>S.has[T.id]).length}/${TYPES.length} balles découvertes</small></h4><div class="ftabs">${tabs.map(([k,l,n])=>`<button class="ftab${labF===k?' on':''}${k==='ok'&&n?' hot':''}" data-lf="${k}">${l} <span>${n}</span></button>`).join('')}</div></div><div class="pgrid rows">${list||'<p class="mut empty">Rien ici pour l’instant.</p>'}</div></section></div>`;
  benchKey='';benchTick();highlight();
 }
 function slotHTML(id){if(!id)return'<i class="q">?</i><span><b>Emplacement</b><small>glisse un pouvoir ici</small></span>';const T=TYPES[TI[id]];return`<i style="background:${T.color}"></i><span><b>${T.name}</b><small>×${S.t[id].n}</small></span>`}
@@ -2136,9 +2175,10 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.25.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.26.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.26.0',['Labo de fusion refait : chaque fusion sur une ligne, ingrédients, résultat et ce qui manque','Tri des balles : rareté, puissance, niveau, nombre ou nom']],
  ['2.25.0',['Refonte du panneau du bas : balles plus grandes et plus lisibles','Étiquette claire « Améliorer » ou « Débloquer » sur les balles achetables','Labo de fusion plus lisible, état des fusions bien visible']],
  ['2.24.0',['Thèmes visuels : Rétro, Néon, Sombre, Monochrome (Options › Affichage)','Skins de balles à débloquer (Collection › Skins)','Galerie des pixels spéciaux découverts (Collection › Pixels)','Histoire : 11 fragments à débloquer au fil des paliers','Événements saisonniers : Noël, Halloween et anniversaire du jeu','Récapitulatif animé en fin de partie']],
  ['2.23.2',['Boîte à idées : message clair quand GitHub ne répond pas, dernière liste gardée en mémoire']],
