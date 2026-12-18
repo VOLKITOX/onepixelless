@@ -941,12 +941,13 @@ html.minihud #shop .sh-lab .labbtn .badge{min-width:22px;height:22px;font-size:1
 #hudTog{right:auto;left:50%;margin-left:-32px}
 @media (min-width:821px){#launch{bottom:36px}
  #app{position:relative}
- html.minihud #bottom{position:absolute;left:0;right:0;bottom:0;background:none!important;border-top-color:transparent}
+ html.minihud #bottom{position:absolute;left:0;right:0;bottom:0;background:rgba(5,5,12,.5)!important;border-top-color:rgba(5,5,12,.5)}
+ html.minihud #shop{overflow:visible}
  html.minihud #bottom::before{display:none}
  html.minihud #stage{flex:1 1 auto}
  html.minihud #launch{bottom:130px}html.minihud .minibox{bottom:108px}
  html.minihud #hudTog{background:rgba(14,12,24,.85)}
- html.minihud #top{position:absolute;left:0;right:0;top:0;background:none!important;border-bottom-color:transparent}
+ html.minihud #top{position:absolute;left:0;right:0;top:0;background:rgba(5,5,12,.5)!important;border-bottom-color:rgba(5,5,12,.5)}
  html.minihud #top::before{display:none}
  html.minihud #notifs{top:calc(var(--toph,80px) + 14px)}html.minihud #toasts{top:calc(var(--toph,80px) + 12px)}html.minihud #mpanel{top:calc(var(--toph,80px) + 14px)}}
 html.minihud #shop .sh-det.card.pop{display:flex;position:fixed;z-index:40;margin:0;overflow:visible;--bc:var(--gold);background:rgba(14,15,30,.97);box-shadow:0 -3px 0 0 var(--bc),0 3px 0 0 var(--bc),-3px 0 0 0 var(--bc),3px 0 0 0 var(--bc),0 12px 40px rgba(0,0,0,.6);animation:popUp .14s steps(3)}
@@ -2231,9 +2232,10 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.30.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.30.1';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.30.1',['HUD minimaliste : léger fond sombre pour mieux lire, badge du labo plus coupé']],
  ['2.30.0',['HUD minimaliste : la barre du haut devient aussi transparente','En minimaliste, cliquer sur une balle ouvre une bulle avec ses améliorations']],
  ['2.29.1',['HUD minimaliste transparent, posé sur la carte ; flèche au centre']],
  ['2.29.0',['HUD minimaliste : la flèche au-dessus des balles réduit le panneau du bas à l’essentiel']],
