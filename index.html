@@ -2177,9 +2177,10 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.26.1';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.27.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.27.0',['Nouvelle transition : l’écran d’accueil se désagrège en pixels au lancement d’une partie']],
  ['2.26.1',['Labo : balles de même taille, fenêtre de taille fixe','La bulle de progression en haut ne reste plus affichée dans les menus']],
  ['2.26.0',['Labo de fusion refait : chaque fusion sur une ligne, ingrédients, résultat et ce qui manque','Tri des balles : rareté, puissance, niveau, nombre ou nom']],
  ['2.25.0',['Refonte du panneau du bas : balles plus grandes et plus lisibles','Étiquette claire « Améliorer » ou « Débloquer » sur les balles achetables','Labo de fusion plus lisible, état des fusions bien visible']],
@@ -2200,20 +2201,23 @@ function renderNotes(){const el=document.getElementById('tnotes');if(!el)return;
  try{localStorage.setItem('pixelbreaker_seenver',NOTES[0][0])}catch(e){}}
 renderNotes();
 $('tCont').onclick=e=>{blackHole()};
-/* sortie du menu principal : l'écran d'accueil est aspiré par un trou noir, puis implosion qui fait apparaître le jeu */
+/* sortie du menu principal : l'écran d'accueil se désagrège en gros pixels qui révèlent le jeu */
 function blackHole(){const t=$('title');if(t.classList.contains('bhole'))return;
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){holeSound(0);hideTitle();return}
- t.classList.add('bhole');holeSound(.9);const D=900;
- const bh=document.createElement('i');bh.className='bh';document.body.appendChild(bh);
- bh.animate([{transform:'scale(0)'},{transform:'scale(9)',offset:.35},{transform:'scale(16)',offset:.8},{transform:'scale(0)'}],{duration:D+120,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'}).onfinish=()=>bh.remove();
- const ta=t.animate([{transform:'none',filter:'none',clipPath:'circle(150% at 50% 50%)'},{transform:'scale(.96) rotate(-6deg)',filter:'brightness(1.1) saturate(1.2)',clipPath:'circle(120% at 50% 50%)',offset:.2},{transform:'scale(.35) rotate(-160deg)',filter:'blur(2px) brightness(.8) saturate(1.6)',clipPath:'circle(60% at 50% 50%)',offset:.7},{transform:'scale(0) rotate(-300deg)',filter:'blur(8px) brightness(.3)',clipPath:'circle(0% at 50% 50%)'}],{duration:D,easing:'cubic-bezier(.55,0,.85,.4)',fill:'forwards'});
- // les pixels de l'écran d'accueil sont aspirés vers le centre
- const C=['#fff3a0','#ffd84a','#ff9f1c','#9ad8ff','#c7a6ff','#ff9ad8','#a6ffb4','#ffffff'],cx=innerWidth/2,cy=innerHeight/2,R=Math.hypot(cx,cy);
- for(let k=0;k<90;k++){const p=document.createElement('i'),sz=3+((Math.random()*4)|0)*2,a=Math.random()*6.283,r=R*(.35+Math.random()*.75),sp=(Math.random()<.5?1:-1)*(1.2+Math.random()*1.4),dl=Math.random()*D*.55;p.className='boomp';p.style.width=p.style.height=sz+'px';p.style.background=C[k%C.length];document.body.appendChild(p);
-  const fr=[];for(let q=0;q<=6;q++){const f=q/6,rr=r*Math.pow(1-f,1.6),aa=a+sp*f*f*3;fr.push({transform:`translate(${cx+Math.cos(aa)*rr-sz/2}px,${cy+Math.sin(aa)*rr-sz/2}px) scale(${1-f*.8})`,opacity:q===0?0:q===6?0:1})}
-  p.animate(fr,{duration:D-dl+80,delay:dl,easing:'cubic-bezier(.5,0,.9,.5)',fill:'both'}).onfinish=()=>p.remove()}
- setTimeout(()=>{ // implosion → onde de choc + flash, le jeu apparaît
-  t.hidden=true;hideTitle();setTimeout(()=>{ta.cancel();t.classList.remove('bhole')},300)},D);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){hideTitle();return}
+ t.classList.add('bhole');holeSound(0);
+ const W0=innerWidth,H0=innerHeight,B=Math.max(28,Math.round(Math.min(W0,H0)/22)),C=Math.ceil(W0/B),R=Math.ceil(H0/B),D=850,n=C*R,ord=new Float32Array(n);
+ for(let k=0;k<n;k++){const x=k%C,y=(k/C)|0,dx=(x+.5)/C-.5,dy=(y+.5)/R-.5;ord[k]=Math.random()*.75+Math.hypot(dx,dy)*.5}
+ let mx=0;for(let k=0;k<n;k++)mx=Math.max(mx,ord[k]);for(let k=0;k<n;k++)ord[k]/=mx;
+ const PC=['#ffd84a','#7cf9ff','#ff4d6d','#9be15d','#c77dff','#ff9f1c','#ffffff','#3a3f66'],gone=new Uint8Array(n);let parts=0;
+ const setMask=m=>{t.style.webkitMaskImage=t.style.maskImage=m;t.style.webkitMaskSize=t.style.maskSize='100% 100%';t.style.webkitMaskRepeat=t.style.maskRepeat='no-repeat'};
+ const t0=performance.now();
+ (function step(now){const p=Math.min(1,(now-t0)/D);let d='';
+  for(let k=0;k<n;k++){if(ord[k]>p){d+=`M${k%C} ${(k/C)|0}h1v1h-1z`;continue}if(gone[k])continue;gone[k]=1;
+   if(parts<160&&Math.random()<.45){parts++;const q=document.createElement('i'),sz=Math.max(6,B*(.25+Math.random()*.3))|0,x=(k%C)*B+B/2,y=((k/C)|0)*B+B/2,dx=(Math.random()-.5)*B*3,dy=B*(1+Math.random()*3);q.className='boomp';q.style.cssText=`width:${sz}px;height:${sz}px;background:${PC[(Math.random()*PC.length)|0]};z-index:46`;document.body.appendChild(q);
+    q.animate([{transform:`translate(${x-sz/2}px,${y-sz/2}px)`,opacity:1},{transform:`translate(${x+dx-sz/2}px,${y+dy-sz/2}px) scale(.3)`,opacity:0}],{duration:500+Math.random()*400,easing:'cubic-bezier(.3,.6,.6,1)',fill:'forwards'}).onfinish=()=>q.remove()}}
+  setMask(`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${C} ${R}' preserveAspectRatio='none' shape-rendering='crispEdges'><path fill='#fff' d='${d||'M0 0'}'/></svg>`)}")`);
+  if(p<1){requestAnimationFrame(step);return}
+  t.hidden=true;hideTitle();setTimeout(()=>{setMask('');t.classList.remove('bhole')},300)})(t0);
 }
 /* son : aspiration qui monte + grondement, puis implosion avec grosse basse */
 function holeSound(at){if(!AC||!sndOn)return;const t=AC.currentTime,dst=busEvt||master;
