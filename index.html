@@ -25,6 +25,7 @@ button:focus-visible{outline:3px dashed var(--acc);outline-offset:4px}
 #view{display:block;width:100%;height:100%;cursor:crosshair}
 #view.drag{cursor:grabbing}
 .ctl,#hover,.minibox,#toasts,#overlay,#launch,#zbar{z-index:2}
+#zbar{opacity:0;pointer-events:none;transition:opacity .25s}#zbar.on{opacity:1;pointer-events:auto}
 #zbar{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 4px;background:rgba(14,12,24,.78);box-shadow:0 0 0 2px #3a3f66}
 #zbar button{width:28px;height:26px;padding:0;border:0;background:#1b1d38;color:var(--gold);font:16px/1 var(--px);cursor:pointer;box-shadow:inset 0 0 0 2px #3a3f66}
 #zbar button:hover{color:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
@@ -1576,7 +1577,11 @@ const zq=z=>Math.log(z/ZMIN)/Math.log(ZMAX/ZMIN),zfq=q=>ZMIN*Math.pow(ZMAX/ZMIN,
 {const zs=document.getElementById('zsl'),zv=document.getElementById('zval');let last=-1;
  zs.addEventListener('input',()=>{setZoom(zfq(zs.value/1000));setFollow(false)});
  document.querySelectorAll('#zbar [data-z]').forEach(b=>b.addEventListener('click',()=>zoomStep(+b.dataset.z)));
- setInterval(()=>{if(!S||S.zoom===last)return;last=S.zoom;if(document.activeElement!==zs)zs.value=Math.round(zq(S.zoom)*1000);zv.textContent='×'+(S.zoom<10?S.zoom.toFixed(1):Math.round(S.zoom)).toString().replace('.',',')},100)}
+ const zb=document.getElementById('zbar');let zT=0,zDrag=false,zStart=true;
+ const zShow=()=>{zb.classList.add('on');zT=performance.now()};
+ zs.addEventListener('pointerdown',()=>{zDrag=true;zShow()});addEventListener('pointerup',()=>{if(zDrag){zDrag=false;zShow()}});
+ setInterval(()=>{if(zb.classList.contains('on')&&!zDrag&&!zb.matches(':hover')&&performance.now()-zT>1600)zb.classList.remove('on');else if(zb.matches(':hover')||zDrag)zT=performance.now();
+  if(!S||S.zoom===last)return;const first=last<0||zStart;last=S.zoom;zStart=false;if(!first&&ready&&$('title').hidden)zShow();if(document.activeElement!==zs)zs.value=Math.round(zq(S.zoom)*1000);zv.textContent='×'+(S.zoom<10?S.zoom.toFixed(1):Math.round(S.zoom)).toString().replace('.',',')},100)}
 function setFollow(v){follow=v}
 function paintSnd(){}
 paintSnd();
@@ -2178,9 +2183,10 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.27.1';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.28.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.28.0',['La barre de zoom n’apparaît que pendant que tu zoomes']],
  ['2.27.1',['Labo : les trois balles d’une fusion sont alignées, le bouton Fusionner clignote en vert']],
  ['2.27.0',['Nouvelle transition : l’écran d’accueil se désagrège en pixels au lancement d’une partie']],
  ['2.26.1',['Labo : balles de même taille, fenêtre de taille fixe','La bulle de progression en haut ne reste plus affichée dans les menus']],
