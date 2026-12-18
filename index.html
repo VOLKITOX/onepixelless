@@ -407,6 +407,54 @@ details.legend summary{cursor:pointer;font:700 13px var(--lb);color:var(--gold);
 .idea small u{text-decoration:none;color:var(--gold)}.idea small u.rd{color:#7cf0c8}
 .idea.top button{background:linear-gradient(90deg,#3a2a00,#1b1d38 70%);box-shadow:inset 0 0 0 2px var(--gold),0 0 18px rgba(255,210,63,.35)}
 .idea.top .iv{color:var(--gold)}
+#sdeco{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#sdeco i{position:absolute;top:-12px;opacity:.75;animation-name:sdFall,sdSway;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-direction:normal,alternate}
+#sdeco.sd-noel i{border-radius:1px;opacity:.85}#sdeco.sd-hallo i{opacity:.6}
+@keyframes sdFall{from{top:-12px}to{top:calc(100% + 12px)}}
+@keyframes sdSway{from{margin-left:-14px}to{margin-left:14px}}
+@media (prefers-reduced-motion:reduce){#sdeco{display:none}}
+#tsea{width:min(460px,40vw);flex-shrink:0;display:flex;flex-direction:column;gap:2px;padding:8px 14px;background:rgba(10,10,20,.82);box-shadow:0 0 0 3px var(--sc),0 0 22px color-mix(in srgb,var(--sc) 35%,transparent)}
+#tsea b{font:700 13px var(--lb);color:var(--sc);text-transform:uppercase}#tsea span{color:var(--ink);font-size:18px}
+@media (max-width:820px){#tsea{width:100%}}
+.coll .pxg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.coll .pxc{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;background:#0c0d1c;box-shadow:inset 0 0 0 2px #262a44}
+.coll .pxc>i{flex:none;width:18px;height:18px;margin-top:3px;background:var(--pc);box-shadow:0 0 10px var(--pc),inset 0 0 0 4px rgba(255,255,255,.35)}
+.coll .pxc b{display:block;font:700 13px var(--lb);text-transform:uppercase;color:#fff}.coll .pxc small{display:block;color:var(--mut);font-size:17px;line-height:1.1}
+.coll .pxc em{font-style:normal;color:var(--gold);font-size:16px}.coll .pxc.unk{opacity:.5}.coll .pxc.unk>i{background:#262a44}
+.coll .skg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.coll .skc{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 6px;background:#0c0d1c;box-shadow:inset 0 0 0 2px #262a44}
+.coll .skc img{width:44px;height:44px;image-rendering:pixelated}.coll .skc .lk{width:44px;height:44px;background:repeating-linear-gradient(45deg,#1a1c30 0 6px,#12142a 6px 12px)}
+.coll .skc b{font:700 12px var(--lb);text-transform:uppercase}.coll .skc small{color:var(--mut);font-size:16px;text-align:center;line-height:1.05}
+.coll .skc.on{box-shadow:inset 0 0 0 2px var(--gold);background:#2b2610}.coll .skc:hover:not(:disabled):not(.on){box-shadow:inset 0 0 0 2px #7c86c8}.coll .skc:disabled{opacity:.55;cursor:default}
+.coll .lorel{display:flex;flex-direction:column;gap:8px}
+.coll .lf{padding:9px 12px;background:#0c0d1c;box-shadow:inset 0 0 0 2px #2c2a4a}
+.coll .lf b{display:block;font:700 13px var(--lb);text-transform:uppercase;color:#c9b6ff}.coll .lf b em{font-style:normal;color:var(--mut);margin-right:8px}
+.coll .lf p{margin:4px 0 0;font-size:19px;line-height:1.2;color:var(--ink)}.coll .lf.unk{opacity:.5}.coll .lf.unk b{color:var(--mut)}
+.vtg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.vtc{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;background:#0c0d1c;box-shadow:inset 0 0 0 2px #262a44}
+.vtc span{display:flex}.vtc span i{width:12px;height:16px}.vtc b{font:700 11px var(--lb);text-transform:uppercase}
+.vtc.on{box-shadow:inset 0 0 0 2px var(--gold);background:#2b2610}.vtc:hover:not(.on){box-shadow:inset 0 0 0 2px #7c86c8}
+@media (max-width:620px){.vtg{grid-template-columns:repeat(3,minmax(0,1fr))}.coll .pxg{grid-template-columns:1fr}}
+html[data-vt=retro]{--bg:#0f0a06;--pn:#1a120c;--pn2:#251a12;--ln:#5a4128;--ink:#fff1d6;--mut:#b9a283;--gold:#ffb347;--gold2:#b8621b;--acc:#ffd27a;--pink:#e2583e}
+html[data-vt=retro] #view{filter:sepia(.45) saturate(1.25) contrast(1.05)}
+html[data-vt=neon]{--bg:#030212;--pn:#07061a;--pn2:#0e0b2a;--ln:#3a2a7a;--ink:#f2fbff;--mut:#8fb7d6;--gold:#ff3df2;--gold2:#8a1f86;--acc:#3dfcff;--pink:#ff3d81}
+html[data-vt=neon] #view{filter:saturate(1.8) contrast(1.15)}
+html[data-vt=dark]{--bg:#020203;--pn:#08080d;--pn2:#0e0f17;--ln:#1f2236;--ink:#c9ccd8;--mut:#6b708a;--gold:#c9a64a;--gold2:#7a611f;--acc:#7fa7b0}
+html[data-vt=dark] #view{filter:brightness(.78) contrast(1.15)}
+html[data-vt=mono]{--bg:#050505;--pn:#0e0e0e;--pn2:#181818;--ln:#3a3a3a;--ink:#f2f2f2;--mut:#9a9a9a;--gold:#e8e8e8;--gold2:#7a7a7a;--acc:#ffffff;--pink:#bdbdbd;--grn:#d0d0d0}
+html[data-vt=mono] #view,html[data-vt=mono] #mini{filter:grayscale(1) contrast(1.1)}
+#overlay .recap{width:min(640px,100%);max-height:100%;overflow:auto;padding:22px 24px;background:#0d0e1a;box-shadow:0 0 0 3px var(--gold),0 0 50px rgba(255,210,63,.25);animation:rcpIn .45s steps(5)}
+#overlay .recap>p{margin-bottom:14px}
+.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.rs{padding:10px 8px;background:#15172a;box-shadow:inset 0 0 0 2px #2c3052;opacity:0;animation:rsIn .35s steps(4) forwards;animation-delay:calc(var(--i)*.15s + .25s)}
+.rs small{display:block;margin-bottom:4px;color:var(--mut);font:700 10px var(--lb);text-transform:uppercase}
+.rs b{display:block;font:15px/1.5 var(--px);color:#fff}.rs em{font-style:normal;color:var(--gold);font-size:18px}
+.rs.big{grid-column:span 3}.rs.big b{font-size:24px;color:var(--gold)}.rs .bb{display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px!important;color:#fff!important}.rs .bb i{width:16px;height:16px;box-shadow:0 0 10px currentColor}
+@keyframes rcpIn{from{transform:scale(.85);opacity:0}}@keyframes rsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rs{opacity:1}}
+#overlay:has(.recap){position:fixed;z-index:20;overflow:auto}@media (min-width:821px){#notifs{z-index:21}}
+@media (max-height:640px){#overlay .recap{padding:14px 16px}#overlay .recap h2{font-size:18px;margin-bottom:6px}.rgrid{gap:6px;margin-bottom:12px}.rs{padding:6px}.rs.big b{font-size:20px}}
+@media (max-width:620px){.rgrid{grid-template-columns:1fr 1fr}.rs.big{grid-column:span 2}.rs.big b{font-size:18px}}
 @media (max-width:560px){html #top .sbox{padding:4px 6px;margin:2px;flex:1 1 auto}html #top .sbox label{font-size:9px}html #top .sbox b{font-size:10px;white-space:nowrap}html .topbtns{gap:6px}html .topbtns button,html #recBox summary{padding:0 6px;font-size:9px}html .otab{font-size:8px;letter-spacing:0}}
 .mtxt{margin:0;color:#c8cdf0;font-size:20px;text-align:center}
 .mctl{display:flex;align-items:center;gap:12px;flex:none}
@@ -1036,7 +1084,7 @@ let KM=1;
 const DEV={open:false,money:false,balls:false,freeze:false,ts:1,ag:null,fps:0,frames:0,ft:0};
 function kill(i){
  S.started=true;const x=i%W,y=(i/W)|0;let r;
- if(i===goldIdx){r=goldHp*50;clearCell(i);S.goldFound=true;recalc();onGold(x,y)}
+ if(i===goldIdx){r=goldHp*50;clearCell(i);S.goldFound=true;recalc();onGold(x,y);pxFound('gold')}
  else{r=hpInit(x,y);clearCell(i)}
  const bk=bucket(r),c=PALHEX[bk];if(i!==goldIdx)r=Math.pow(r,RWX);blip(bk,x+.5,y+.5);r*=MULT*KM*GMUL;S.money+=r;S.total+=r;earnAcc+=r;pxAcc++;metaKill(i,x,y,r);
  if(OPT.parts&&parts.length<350&&Math.random()<.6)parts.push({x:x+.5,y:y+.5,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,l:.5,c});
@@ -1407,10 +1455,10 @@ function render(now){
  ctx.globalAlpha=1;
  const br=Math.max(2.5,z*.42);
  const ms=Math.max(2,z*.3);for(const m of minis){ctx.fillStyle=m.c;ctx.fillRect(tx(m.x)-ms/2,ty(m.y)-ms/2,ms,ms)}
- for(const b of balls){const sx=tx(b.x),sy=ty(b.y),T=TYPES[b.t],hr=T.tr.hole?(tv(T,'hole')+.5)*z:0,mg=10+hr;if(sx<-mg||sy<-mg||sx>cw+mg||sy>ch+mg)continue;
+ SKNOW=performance.now()/1000;for(const b of balls){const sx=tx(b.x),sy=ty(b.y),T=TYPES[b.t],hr=T.tr.hole?(tv(T,'hole')+.5)*z:0,mg=10+hr;if(sx<-mg||sy<-mg||sx>cw+mg||sy>ch+mg)continue;
   if(hr){ctx.fillStyle='rgba(0,0,0,.6)';ctx.strokeStyle=T.color;ctx.lineWidth=2;ctx.shadowColor=T.color;ctx.shadowBlur=14;ctx.beginPath();ctx.arc(sx,sy,hr,0,7);ctx.fill();ctx.stroke()}
   if(T.tr.drill){ctx.strokeStyle=T.color;ctx.lineWidth=Math.max(2,br*.6);ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx+b.dx*br*2.6,sy+b.dy*br*2.6);ctx.stroke()}
-  ctx.fillStyle=T.color;ctx.shadowColor=T.color;ctx.shadowBlur=br*2.2;ctx.beginPath();ctx.arc(sx,sy,br*(T.tier>2?1.35:1),0,7);ctx.fill()}
+  drawSkin(sx,sy,br*(T.tier>2?1.35:1),T.color,b)}
  ctx.shadowBlur=0;
  if(aim&&mouse){const T=TYPES[TI[aim.id]],ox=tx(aim.ox),oy=ty(aim.oy),p=gauge(now),perf=p>=PERFECT;
   let dx=mouse[0]-ox,dy=mouse[1]-oy;const l=Math.hypot(dx,dy);if(l<2){dx=1;dy=0}else{dx/=l;dy/=l}
@@ -1587,7 +1635,7 @@ function fmtT(s){s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%6
 function checkSplits(){for(const k of SPLITS){if(S.splits[k]==null&&S.destroyed>=k){S.splits[k]=S.time;setLevel(levelOf());const old=REC[k];
  if(!S.dev&&(old==null||S.time<old)){REC[k]=S.time;saveRec();toast((old==null?'Premier temps':'Nouveau record')+' : '+fmtInt(k)+' pixels en '+fmtT(S.time)+(old!=null?' (ancien '+fmtT(old)+')':''));fanfare(old!=null)}
  else{toast('Palier '+fmtInt(k)+' pixels en '+fmtT(S.time)+(old!=null?' · record '+fmtT(old):'')+(S.dev?' (mode dev)':''));fanfare(false)}}}}
-function showWin(){checkSplits();const t=S.splits[1e7]!=null?S.splits[1e7]:S.time,r=REC[1e7],nr=r==null||t<=r;$('overlay').style.display='flex';$('overlay').innerHTML=`<div><h2>10 000 000 pixels détruits !</h2><p>Le dessin caché est entièrement révélé.</p><p>Temps : ${fmtT(t)} · ${nr?'nouveau record !':'record '+fmtT(r)}</p><button id="again">Nouvelle partie</button></div>`;$('again').onclick=()=>{wipe()};metaWin()}
+function showWin(){checkSplits();const t=S.splits[1e7]!=null?S.splits[1e7]:S.time,r=REC[1e7],nr=r==null||t<=r;$('overlay').style.display='flex';if(!S.lastPx){S.lastPx=true;pxFound('last')}$('overlay').innerHTML=recapHTML(t,r,nr);$('again').onclick=()=>{wipe()};metaWin();recapAnim($('overlay').querySelector('.recap'))}
 /* jauge de progression : coloriée selon la part de chaque type de balle en jeu */
 let barKey='',barSeg=[];
 function barMix(){const used=TYPES.filter(T=>S.t[T.id]&&S.t[T.id].l>0),tot=used.reduce((a,T)=>a+S.t[T.id].l,0),key=used.map(T=>T.id+S.t[T.id].l).join();if(key===barKey)return;barKey=key;const b=$('bar');
@@ -1828,7 +1876,7 @@ function renderMenu(){
   const tabs=[['son','Son'],['aff','Affichage'],['jeu','Jeu'],['don','Données']];
   h+=`<div class="otabs" role="tablist">${tabs.map(([k,l])=>`<button class="otab${optTab===k?' on':''}" role="tab" aria-selected="${optTab===k}" data-m="tab:${k}">${l}</button>`).join('')}</div><div class="opane">`;
   if(optTab==='son')h+=`<p class="ocat">Musique</p><div class="mrow"><span><b>Thème musical</b></span><span class="mctl">${[['cosmos','Cosmos'],['chip','Arcade 8 bits']].map(([k,l])=>`<button class="tog thm${OPT.theme===k?' on':''}" data-m="th:${k}">${l}</button>`).join('')}</span></div>`+'<p class="ocat">Volumes</p>'+row('snd','vol','Son général','')+row('musOn','musV','Musique','')+'<p class="ocat">Effets sonores</p>'+row('ballsOn','ballsV','Balles et explosions','Pixels cassés, bombes, lancers')+row('uiOn','uiV','Interface','Boutons, achats, labo')+row('evtOn','evtV','Événements','Paliers, records, fusions, pixel doré');
-  else if(optTab==='aff')h+='<p class="ocat">Fond et lumière</p>'+tg('rainbow','Fond des zones cassées','Teinte et effets des événements (à choisir dans Collection › Fonds)')+tg('glow','Halo d’obscurité','Lueur douce au bord de la zone visible')+'<p class="ocat">Effets</p>'+tg('parts','Particules','Éclats quand un pixel se brise')+tg('shake','Tremblement','Secousse et flash de l’explosion dorée')+tg('grid','Contour des pixels','Bordure visible quand on zoome');
+  else if(optTab==='aff')h+=vtRow()+(SEASON?'<p class="ocat">Événement</p>'+tg('season','Décor saisonnier',SEAS[SEASON].n+' : décor animé sur la carte'):'')+'<p class="ocat">Fond et lumière</p>'+tg('rainbow','Fond des zones cassées','Teinte et effets des événements (à choisir dans Collection › Fonds)')+tg('glow','Halo d’obscurité','Lueur douce au bord de la zone visible')+'<p class="ocat">Effets</p>'+tg('parts','Particules','Éclats quand un pixel se brise')+tg('shake','Tremblement','Secousse et flash de l’explosion dorée')+tg('grid','Contour des pixels','Bordure visible quand on zoome');
   else if(optTab==='jeu')h+='<p class="ocat">Partie</p>'+tg('auto','Sauvegarde auto','Toutes les 30 secondes et en quittant')+'<p class="ocat">Aide</p><div class="mrow"><span><b>Guide du débutant</b></span><button class="mb sm" data-m="guide">Ouvrir</button></div>';
   else h+=(window.claude?'':'<p class="ocat">Mises à jour</p><div class="mrow"><span><b>Version '+VERSION+'</b><small>Vérifiée automatiquement au lancement</small></span><button class="mb sm" data-m="updchk">Rechercher</button></div>')+'<p class="ocat">Sauvegardes</p><div class="mrow"><span><b>Gérer les sauvegardes</b></span><button class="mb sm" data-m="v:saves">Ouvrir</button></div><p class="ocat">Records</p><div class="mrow"><span><b>Effacer les records</b></span><button class="mb sm danger" data-m="v:rec">Effacer</button></div><p class="ocat">Tout recommencer</p><div class="mrow"><span><b>Réinitialisation complète</b><small>Partie, sauvegardes, records, cartes, succès, prestige et réglages</small></span><button class="mb sm danger" data-m="v:reset">Réinitialiser</button></div>';
   h+='</div><button class="mb" data-m="v:main">Retour</button>'}
@@ -1859,6 +1907,8 @@ $('mbody').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(
  else if(a==='ctab'){collTab=v;renderMenu()}
  else if(a==='tal'){buyTal(v);renderMenu()}
  else if(a==='bg'){META.bg=v;CURBG=v;saveMeta();uiBuy();renderMenu()}
+ else if(a==='sk'){META.skin=v;saveMeta();skinSync();uiBuy();renderMenu()}
+ else if(a==='vt'){OPT.vt=v;saveOpt();applyVT();uiBuy();renderMenu()}
  else if(a==='shot'){closeMenu();setTimeout(shareShot,260)}
  else if(a==='guide'){closeMenu();openGuide()}
  else if(a==='s'){saveSlot(v);renderMenu()}
@@ -2049,9 +2099,10 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.23.2';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.24.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.24.0',['Thèmes visuels : Rétro, Néon, Sombre, Monochrome (Options › Affichage)','Skins de balles à débloquer (Collection › Skins)','Galerie des pixels spéciaux découverts (Collection › Pixels)','Histoire : 11 fragments à débloquer au fil des paliers','Événements saisonniers : Noël, Halloween et anniversaire du jeu','Récapitulatif animé en fin de partie']],
  ['2.23.2',['Boîte à idées : message clair quand GitHub ne répond pas, dernière liste gardée en mémoire']],
  ['2.23.1',['Boîte à idées : correction de l’affichage (panneau vide, clignotement)']],
  ['2.23.0',['Molette de zoom à gauche de la carte, avec des niveaux intermédiaires','Rester appuyé sur une amélioration l’achète autant que possible','Boîte à idées : propose et vote, l’idée la plus votée est mise en avant']],
@@ -2140,11 +2191,12 @@ const CTIERS=[[1.5,1.5],[2.5,2],[4,3],[7,5]];
 
 /* ---------- pixels spéciaux ---------- */
 let SPECM=new Map();
-const SPT={chest:{c:'#ffd84a',n:'Coffre'},rain:{c:'#ff9ad8',n:'Pixel arc-en-ciel'},star:{c:'#9ad8ff',n:'Étoile filante'}};
+const SPT={chest:{c:'#ffd84a',n:'Coffre'},rain:{c:'#ff9ad8',n:'Pixel arc-en-ciel'},star:{c:'#9ad8ff',n:'Étoile filante'},gift:{c:'#ff5a5a',n:'Cadeau de Noël',sea:1},pump:{c:'#ff8a1f',n:'Citrouille',sea:1},cake:{c:'#ff7ae0',n:'Part de gâteau',sea:1}};
 function placeSpecials(){SPECM=new Map();const r=mulberry32((S.seed^0xc0ffee)>>>0),got=new Set(S.specGot||[]);
- const kinds=[...Array(20).fill('chest'),...Array(6).fill('rain'),...Array(4).fill('star')];
+ const kinds=[...Array(20).fill('chest'),...Array(6).fill('rain'),...Array(4).fill('star'),...(SEASON?Array(6).fill(SEAS[SEASON].px):[])];
  for(const k of kinds){for(let tr=0;tr<60;tr++){const a=r()*6.283,d=(.08+r()*.85)*MAXD,x=Math.round(CX+Math.cos(a)*d),y=Math.round(CY+Math.sin(a)*d);if(x<2||y<2||x>=W-2||y>=H-2)continue;const i=y*W+x;if(hp[i]===WALL||i===goldIdx||SPECM.has(i))continue;if(!got.has(i)&&hp[i]>0)SPECM.set(i,k);break}}}
 function hitSpecial(i,x,y){const k=SPECM.get(i);SPECM.delete(i);S.specGot=S.specGot||[];S.specGot.push(i);META.specTot=(META.specTot||0)+1;saveMeta();
+ pxFound(k);if(SPT[k].sea){seaHit(k,x,y);chime();juice(.35);return}
  if(k==='chest'){const g=Math.max(200,incEMA*60)*prestMul();S.money+=g;S.total+=g;fx.push({k:4,x:x+.5,y:y+.5,txt:'+'+fmt(g),l:1.6,s:18,c:'#ffd84a'});notify('sp_'+i,`<span class="ni"><i style="--bl:#ffd84a"></i></span><span><b>Coffre trouvé !</b>+${fmt(g)} pièces</span>`,'#ffd84a',null);coinRain(14)}
  else if(k==='rain'){S.ev={k:'rainbow',until:S.time+30};fx.push({k:4,x:x+.5,y:y+.5,txt:'GAINS ×2 !',l:1.6,s:16,c:'#ff9ad8'});notify('sp_'+i,`<span class="ni"><i style="--bl:#ff9ad8"></i></span><span><b>Pixel arc-en-ciel !</b>Gains ×2 pendant 30 s</span>`,'#ff9ad8',null,'rain',7000)}
  else{const own=TYPES.filter(T=>S.has[T.id]&&T.id!=='gains'),T=own[(Math.random()*own.length)|0]||TYPES[0];giveBonus(T);fx.push({k:4,x:x+.5,y:y+.5,txt:'ÉTOILE !',l:1.6,s:16,c:'#9ad8ff'})}
@@ -2240,7 +2292,7 @@ function metaWin(){const t=S.splits[1e7]!=null?S.splits[1e7]:S.time;
 let pendN=[];
 function mNotify(...a){if(WANT_MENU||!$('title').hidden||!$('guide').hidden){pendN.push(a);return}notify(...a);if(a[4]==='rain')coinRain(14)}
 function metaOnStart(saved){
- placeSpecials();S.mk=S.mk||{};MK.fill(0);DF=null;dfDone=S.time+5;nextEv=S.time+120+Math.random()*120;goldMark();
+ placeSpecials();seaStart();S.mk=S.mk||{};MK.fill(0);DF=null;dfDone=S.time+5;nextEv=S.time+120+Math.random()*120;goldMark();
  TYPES.forEach(T=>{if(S.has[T.id])META.seen[T.id]=1});saveMeta();
  if(saved&&saved.ts&&!S.won){const cap=(4+4*talLv('off'))*3600,el=Math.min(cap,(Date.now()-saved.ts)/1000);
   if(el>60&&(S.inc||0)>0){const g=S.inc*el*.5;S.money+=g;S.total+=g;setTimeout(()=>{mNotify('off',`<span class="ni"><i style="--bl:#ffd84a"></i></span><span><b>Pendant ton absence</b>${fmtDur(el)} · tes balles ont rapporté ${fmt(g)} pièces</span>`,'#ffd84a',null,'rain',10000)},900)}}
@@ -2330,14 +2382,114 @@ function metaDraw(){if(!ready||!S)return;const z=S.zoom,cw=cv.width,ch=cv.height
 
 /* ---------- menu Collection ---------- */
 let collTab='ach';if(collTab==='gal')collTab='ach';
-function collHTML(){const tabs=[['ach','Succès'],['enc','Balles'],['tal','Talents'],['bg','Fonds']];
+function collHTML(){const tabs=[['ach','Succès'],['enc','Balles'],['px','Pixels'],['sk','Skins'],['lore','Histoire'],['tal','Talents'],['bg','Fonds']];
  let h=`<div class="otabs" role="tablist">${tabs.map(([k,l])=>`<button class="otab${collTab===k?' on':''}" role="tab" aria-selected="${collTab===k}" data-m="ctab:${k}">${l}</button>`).join('')}</div><div class="opane coll">`;
  if(collTab==='ach'){const n=ACH.filter(a=>META.ach[a[0]]).length;h+=`<p class="ocat">${n} / ${ACH.length} débloqués</p><div class="achg">`+ACH.map(([id,nm,d])=>`<div class="ach${META.ach[id]?' on':''}"><i></i><span><b>${nm}</b><small>${d}</small></span></div>`).join('')+'</div>'}
  else if(collTab==='gal'){h+=cardsTab()}
+ else if(collTab==='px')h+=pxTab();
+ else if(collTab==='sk')h+=skTab();
+ else if(collTab==='lore')h+=loreTab();
  else if(collTab==='enc'){const n=TYPES.filter(T=>META.seen[T.id]).length;h+=`<p class="ocat">${n} / ${TYPES.length} découvertes</p><div class="encg">`+TYPES.map(T=>META.seen[T.id]?`<div class="enc ${T.rar||''}" title="${escH(T.desc||'')}"><i style="background:${T.color}"></i><b>${T.name}</b></div>`:`<div class="enc unk"><i></i><b>???</b></div>`).join('')+'</div>'}
  else if(collTab==='bg'){h+=`<p class="ocat">Prestige ${META.prest||0} · un nouveau fond par niveau</p><div class="bgg">`+BGS.map(([id,nm,lv])=>{const ok=(META.prest||0)>=lv,on=CURBG===id;let sw='';const o=CURBG;CURBG=id;for(let k=0;k<6;k++){const c=bgCol(k*30);sw+=`<i style="background:rgb(${c[0]|0},${c[1]|0},${c[2]|0})"></i>`}CURBG=o;return`<button class="bgc${on?' on':''}" data-m="bg:${id}"${ok?'':' disabled'}><span class="sw">${sw}</span><b>${nm}</b><small>${ok?(on?'Utilisé':'Choisir'):'Prestige '+lv}</small></button>`}).join('')+'</div>'}
  else{h+=`<p class="ocat">Étoiles : ${META.stars||0} <i class="sym">✦</i> · Prestige ${META.prest||0} · pièces ×${prestMul().toFixed(2).replace('.',',')}</p>`+TALS.map(([id,nm,d,mx,cf])=>{const l=talLv(id),c=l<mx?cf(l):0;return`<div class="mrow"><span><b>${nm} ${l?'<em>'+l+'/'+mx+'</em>':''}</b><small>${d}</small></span>${l>=mx?'<button class="mb sm" disabled>MAX</button>':`<button class="mb sm${(META.stars||0)>=c?' go':''}" data-m="tal:${id}"${(META.stars||0)>=c?'':' disabled'}>${c} <i class="sym">✦</i></button>`}</div>`}).join('')+'<p class="mtxt sm">Les étoiles se gagnent en faisant un prestige après avoir cassé les 10 000 000 pixels.</p>'}
  return h+'</div><button class="mb" data-m="v:main">Retour</button>'}
+
+/* =====================================================================
+   v2.24 : thèmes visuels, skins de balles, galerie de pixels, histoire,
+   événements saisonniers, récapitulatif de fin de partie.
+   ===================================================================== */
+META.px=META.px||{};META.skin=META.skin||'std';META.lore=META.lore||0;
+if(OPT.vt==null)OPT.vt='std';if(OPT.season==null)OPT.season=true;
+
+/* ---------- événements saisonniers ---------- */
+const ANNIV={m:12,d:18,y0:2026};   // anniversaire du jeu (actif à partir de 2027, du d-1 au d+1)
+function seasonNow(d=new Date()){const md=(d.getMonth()+1)*100+d.getDate();
+ if(d.getFullYear()>ANNIV.y0){const a=new Date(d.getFullYear(),ANNIV.m-1,ANNIV.d);if(Math.abs(d-a)/864e5<=1.5)return'anniv'}
+ if(md>=1020&&md<=1102)return'hallo';if(md>=1201||md<=106)return'noel';return null}
+const SEASON=seasonNow();
+const SEAS={noel:{n:'Noël',px:'gift',sk:'xmas',c:'#ff5a5a',sg:'cadeau',pl:'cadeaux',cols:['#ffffff','#dcefff','#ffffff','#bfe1ff'],end:'jusqu’au 6 janvier'},
+ hallo:{n:'Halloween',px:'pump',sk:'pump',c:'#ff8a1f',sg:'citrouille',pl:'citrouilles',cols:['#ff8a1f','#9b5cff','#7cf05a','#ff8a1f'],end:'jusqu’au 2 novembre'},
+ anniv:{n:'Anniversaire du jeu',px:'cake',sk:'party',c:'#ff7ae0',sg:'part de gâteau',pl:'parts de gâteau',cols:['#ff4d6d','#ffd23f','#7cf9ff','#9be15d','#c77dff'],end:'pendant 3 jours'}};
+function seaStart(){if(!SEASON||!S||S.won)return;const E=SEAS[SEASON];let n=0;for(const k of SPECM.values())if(k===E.px)n++;
+ if(n)setTimeout(()=>mNotify('sea',`<span class="ni"><i style="--bl:${E.c}"></i></span><span><b>Événement ${E.n}</b>À trouver sur la carte : ${n} ${n>1?E.pl:E.sg}</span>`,E.c,null,null,8000),2500)}
+function seaHit(k,x,y){const g=Math.max(500,incEMA*120)*prestMul();S.money+=g;S.total+=g;fx.push({k:4,x:x+.5,y:y+.5,txt:'+'+fmt(g),l:1.6,s:18,c:SPT[k].c});coinRain(12);
+ const sk=SKINS.find(q=>q[4]===k);
+ notify('sp_'+x+'_'+y,`<span class="ni"><i style="--bl:${SPT[k].c}"></i></span><span><b>${SPT[k].n} !</b>+${fmt(g)} pièces${sk&&META.px[k]===1?` · skin « ${sk[1]} » débloqué`:''}</span>`,SPT[k].c,sk&&META.px[k]===1?()=>{collTab='sk';openMenu('coll')}:null)}
+{const st=$('stage');if(SEASON&&st){const E=SEAS[SEASON],d=document.createElement('div');d.id='sdeco';d.className='sd-'+SEASON;d.setAttribute('aria-hidden','true');let h='';
+  for(let k=0;k<26;k++){const s=SEASON==='noel'?3+((k*7)%4):4+((k*5)%3);h+=`<i style="left:${(k*37.3+7)%100}%;width:${s}px;height:${s}px;background:${E.cols[k%E.cols.length]};animation-duration:${9+(k*13)%9}s,${3+(k%4)}s;animation-delay:-${(k*1.7)%12}s,-${k%3}s"></i>`}
+  d.innerHTML=h;st.appendChild(d);setInterval(()=>{d.hidden=!OPT.season},800)}
+ const tn=$('tnotes');if(SEASON&&tn){const E=SEAS[SEASON],b=document.createElement('div');b.id='tsea';b.style.setProperty('--sc',E.c);b.innerHTML=`<b>Événement ${E.n}</b><span>${E.pl[0].toUpperCase()+E.pl.slice(1)} à trouver sur la carte, ${E.end}</span>`;tn.parentNode.insertBefore(b,tn)}}
+
+/* ---------- galerie de pixels ---------- */
+const PXG=[['chest','Coffre','#ffd84a','Libère une pluie de pièces.'],['rain','Pixel arc-en-ciel','#ff9ad8','Double les gains pendant 30 secondes.'],['star','Étoile filante','#9ad8ff','Offre une balle gratuite d’un type que tu possèdes.'],
+ ['gold','Pixel doré','#ffd23f','Un seul par carte, très solide. Double tous les gains de la partie.'],['last','Le dernier pixel','#ffffff','Le 10 000 000ᵉ, celui qui révèle le dessin en entier.'],
+ ['gift','Cadeau de Noël','#ff5a5a','Caché sur la carte en décembre. Pièces et skin « Boule de Noël ».'],['pump','Citrouille','#ff8a1f','Cachée sur la carte pour Halloween. Pièces et skin « Citrouille ».'],['cake','Part de gâteau','#ff7ae0','Cachée sur la carte à l’anniversaire du jeu. Pièces et skin « Confettis ».']];
+function pxFound(k){META.px[k]=(META.px[k]||0)+1;saveMeta();const g=PXG.find(q=>q[0]===k);
+ if(g&&META.px[k]===1&&!SPT[k]?.sea)mNotify('pxg_'+k,`<span class="ni"><i style="--bl:${g[2]}"></i></span><span><b>Nouveau dans la galerie</b>${g[1]}</span>`,g[2],()=>{collTab='px';openMenu('coll')})}
+function pxTab(){const n=PXG.filter(q=>META.px[q[0]]).length;return`<p class="ocat">${n} / ${PXG.length} pixels découverts</p><div class="pxg">`+PXG.map(([k,nm,c,d])=>{const f=META.px[k]||0;
+ return f?`<div class="pxc"><i style="--pc:${c}"></i><span><b>${nm}</b><small>${d}</small><em>Trouvé ${f} fois</em></span></div>`:`<div class="pxc unk"><i></i><span><b>???</b><small>Pas encore découvert</small></span></div>`}).join('')+'</div>'}
+
+/* ---------- skins de balles (cosmétiques, sans effet sur le jeu) ---------- */
+const SKINS=[['std','Classique',()=>true,'Disponible'],['trail','Traînée lumineuse',()=>(META.specTot||0)>=10,'Trouver 10 pixels spéciaux'],['sq','Pixel',()=>Object.keys(META.ach||{}).length>=5,'Débloquer 5 succès'],
+ ['neon','Néon',()=>(META.defis||0)>=10,'Réussir 10 défis'],['gold','Dorée',()=>!!META.px.gold,'Casser un pixel doré'],['rainbow','Arc-en-ciel',()=>(META.prest||0)>=1,'Faire un prestige'],
+ ['xmas','Boule de Noël',()=>!!META.px.gift,'Événement Noël : trouver un cadeau','gift'],['pump','Citrouille',()=>!!META.px.pump,'Événement Halloween : trouver une citrouille','pump'],['party','Confettis',()=>!!META.px.cake,'Anniversaire du jeu : trouver une part de gâteau','cake']];
+let CURSK='std',SKNOW=0;
+function skinSync(){const q=SKINS.find(s=>s[0]===META.skin);CURSK=q&&q[2]()?q[0]:'std'}skinSync();
+function drawSkin(x,y,r,c,b,g=ctx){const k=CURSK;
+ if(k==='std'||k==='trail'){if(k==='trail'){g.shadowBlur=0;g.globalAlpha=.4;g.strokeStyle=c;g.lineWidth=r*1.5;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x-b.dx*r*6,y-b.dy*r*6);g.stroke();g.globalAlpha=1}
+  g.fillStyle=c;g.shadowColor=c;g.shadowBlur=r*2.2;g.beginPath();g.arc(x,y,r,0,7);g.fill();return}
+ if(k==='sq'){g.fillStyle=c;g.shadowColor=c;g.shadowBlur=r*1.6;g.fillRect(x-r,y-r,r*2,r*2);return}
+ if(k==='neon'){g.fillStyle='#07080f';g.strokeStyle=c;g.lineWidth=Math.max(1.5,r*.5);g.shadowColor=c;g.shadowBlur=r*3;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.stroke();return}
+ if(k==='gold'){g.fillStyle='#ffd23f';g.shadowColor='#ffb000';g.shadowBlur=r*2.4;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.shadowBlur=0;g.fillStyle=c;g.beginPath();g.arc(x,y,r*.45,0,7);g.fill();return}
+ if(k==='rainbow'){const h=(SKNOW*140+(b.x+b.y)*3)%360,col=`hsl(${h},95%,62%)`;g.fillStyle=col;g.shadowColor=col;g.shadowBlur=r*2.4;g.beginPath();g.arc(x,y,r,0,7);g.fill();return}
+ if(k==='xmas'){g.fillStyle=c;g.shadowColor=c;g.shadowBlur=r*2;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.shadowBlur=0;g.fillStyle='#ffd23f';g.fillRect(x-r*.35,y-r*1.35,r*.7,r*.5);g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(x-r*.35,y-r*.35,r*.28,0,7);g.fill();return}
+ if(k==='pump'){g.fillStyle='#ff8a1f';g.shadowColor='#ff6a00';g.shadowBlur=r*2;g.beginPath();g.ellipse(x,y,r*1.15,r,0,0,7);g.fill();g.shadowBlur=0;g.strokeStyle=c;g.lineWidth=Math.max(1,r*.3);g.stroke();g.fillStyle='#5fd35f';g.fillRect(x-r*.15,y-r*1.45,r*.3,r*.5);return}
+ if(k==='party'){g.fillStyle=c;g.shadowColor=c;g.shadowBlur=r*2;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.shadowBlur=0;const cs=['#ff4d6d','#ffd23f','#7cf9ff'],s=Math.max(1.5,r*.4);
+  for(let q=0;q<3;q++){const a=SKNOW*3+q*2.094+b.x;g.fillStyle=cs[q];g.fillRect(x+Math.cos(a)*r*1.8-s/2,y+Math.sin(a)*r*1.8-s/2,s,s)}return}
+ g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function skPrev(k){const o=CURSK;let u='';try{const c=document.createElement('canvas');c.width=c.height=44;const g=c.getContext('2d');CURSK=k;drawSkin(k==='trail'?26:22,k==='trail'?19:22,8,'#ff4d6d',{x:3,y:3,dx:.8,dy:-.6},g);u=c.toDataURL()}catch(e){}CURSK=o;return u}
+function skTab(){const n=SKINS.filter(q=>q[2]()).length;return`<p class="ocat">${n} / ${SKINS.length} skins · purement cosmétiques</p><div class="skg">`+SKINS.map(([k,nm,ok,d])=>{const u=ok(),on=CURSK===k;
+ return`<button class="skc${on?' on':''}" data-m="sk:${k}"${u?'':' disabled'}><img src="${u?skPrev(k):''}" alt=""${u?'':' hidden'}>${u?'':'<i class="lk"></i>'}<b>${u?nm:'???'}</b><small>${u?(on?'Utilisé':'Choisir'):d}</small></button>`}).join('')+'</div>'}
+
+/* ---------- thèmes visuels ---------- */
+const VTS=[['std','Classique',['#ffd23f','#7cf9ff','#0d0e1a']],['retro','Rétro',['#ffb347','#ffd27a','#1a120c']],['neon','Néon',['#ff3df2','#3dfcff','#07061a']],['dark','Sombre',['#c9a64a','#7fa7b0','#08080d']],['mono','Monochrome',['#e8e8e8','#9a9a9a','#0e0e0e']]];
+function applyVT(){const v=VTS.some(q=>q[0]===OPT.vt)?OPT.vt:'std';if(v==='std')delete document.documentElement.dataset.vt;else document.documentElement.dataset.vt=v}applyVT();
+function vtRow(){return'<p class="ocat">Thème visuel</p><div class="vtg">'+VTS.map(([k,nm,cs])=>`<button class="vtc${OPT.vt===k?' on':''}" data-m="vt:${k}"><span>${cs.map(c=>`<i style="background:${c}"></i>`).join('')}</span><b>${nm}</b></button>`).join('')+'</div>'}
+
+/* ---------- histoire : fragments débloqués au fil des paliers ---------- */
+const LORE=[[1,'Le premier éclat','Personne ne se souvient de qui a allumé le Grand Écran. On raconte seulement qu’un jour, une petite balle s’est réveillée en son centre, avec une faim de lumière.'],
+ [1e3,'Les gardiens de couleur','Chaque pixel garde une couleur prisonnière. Plus il est dur, plus la couleur est ancienne. Quand il cède, elle retourne au monde et paie la balle en pièces.'],
+ [1e4,'Le dessin caché','Sous la croûte de pixels dort un dessin immense. Les anciens disaient qu’il montre le visage de celui qui a bâti l’Écran. Aucun n’a vécu assez longtemps pour le vérifier.'],
+ [1e5,'Les forgerons du labo','Au début, il n’existait qu’une sorte de balle. Puis quelqu’un a eu l’idée de les fondre ensemble. Le labo était né, et avec lui les balles qui explosent, percent et dévorent.'],
+ [5e5,'La rumeur dorée','Quelque part dans l’Écran se cache un pixel d’or, plus dur que tous les autres. Celui qui le brise voit ses gains doubler. Les balles le cherchent sans savoir pourquoi.'],
+ [1e6,'L’aube','Un million de pixels plus tard, l’Écran commence à rougir. Ce n’est pas de la colère, disent les sages : c’est l’aube. L’Écran se souvient qu’il a été un ciel.'],
+ [2.5e6,'Les murs','Les murs ne sont pas des pixels. Ce sont des cicatrices laissées par ceux qui ont essayé avant toi. Les balles rebondissent dessus par respect.'],
+ [5e6,'À mi-chemin','La moitié de l’Écran est vide. Dans le silence, on entend parfois une musique : la même que le premier jour, un peu plus lente.'],
+ [7.5e6,'Les derniers résistants','Les pixels qui restent sont les plus têtus. Ils se serrent les uns contre les autres, et chacun d’eux sait qu’il pourrait être le dernier.'],
+ [1e7,'Un pixel de moins','Le dernier pixel s’éteint et le dessin apparaît en entier. Le Grand Écran n’est pas détruit : il est révélé. Puis, quelque part, une petite balle se réveille encore.'],
+ ['p','Le cycle','Recommencer n’efface rien. Chaque prestige laisse une étoile dans le ciel de l’Écran, et les pixels se souviennent qu’on les a déjà vaincus. Ils deviennent un peu plus durs. Toi aussi.']];
+const loreOk=i=>{const q=LORE[i][0];return q==='p'?!!META.loreP:i<META.lore};
+function loreCheck(){if(!S||!S.started)return;let got=null;
+ while(META.lore<LORE.length-1&&S.destroyed>=LORE[META.lore][0]){got=LORE[META.lore];META.lore++}
+ if(!META.loreP&&(META.prest||0)>=1){META.loreP=1;got=LORE[LORE.length-1]}
+ if(got){saveMeta();mNotify('lore',`<span class="ni"><i style="--bl:#c9b6ff"></i></span><span><b>Fragment d’histoire</b>${got[1]}</span>`,'#c9b6ff',()=>{collTab='lore';openMenu('coll')},null,7000)}}
+setInterval(loreCheck,1000);
+function loreTab(){const n=LORE.filter((q,i)=>loreOk(i)).length;return`<p class="ocat">${n} / ${LORE.length} fragments</p><div class="lorel">`+LORE.map((q,i)=>loreOk(i)?`<div class="lf"><b><em>${String(i+1).padStart(2,'0')}</em>${q[1]}</b><p>${q[2]}</p></div>`:`<div class="lf unk"><b><em>${String(i+1).padStart(2,'0')}</em>???</b><p>${q[0]==='p'?'Faire un prestige':'À '+fmtInt(q[0])+' pixel'+(q[0]>1?'s':'')+' détruit'+(q[0]>1?'s':'')+' dans une partie'}</p></div>`).join('')+'</div>'}
+
+/* ---------- récapitulatif animé de fin de partie ---------- */
+function recapHTML(t,r,nr){const best=TYPES.reduce((a,T)=>{const k=(S.mk&&S.mk[T.id])||0;return k>a[1]?[T,k]:a},[null,0]),sp=(S.specGot||[]).length;
+ const st=[['Pièces gagnées',S.total,'m'],['Balles en jeu',balls.length,'i'],['Pixels spéciaux',sp,'i'],['Défis réussis (total)',META.defis||0,'i'],['Prestige',META.prest||0,'i']];
+ return`<div class="recap"><h2>10 000 000 pixels détruits !</h2><p>Le dessin caché est entièrement révélé.</p><div class="rgrid">
+ <div class="rs big" style="--i:0"><small>Temps</small><b data-n="${t}" data-f="t">0:00</b><em>${nr?'Nouveau record !':'Record : '+fmtT(r)}</em></div>
+ ${best[0]?`<div class="rs big" style="--i:1"><small>Balle la plus efficace</small><b class="bb"><i style="background:${best[0].color}"></i>${best[0].name}</b><em><span data-n="${best[1]}" data-f="i">0</span> pixels</em></div>`:''}
+ ${st.map(([l,v,f],k)=>`<div class="rs" style="--i:${k+2}"><small>${l}</small><b data-n="${v}" data-f="${f}">0</b></div>`).join('')}</div>
+ <button id="again">Nouvelle partie</button></div>`}
+function recapAnim(box){const els=[...box.querySelectorAll('[data-n]')],rm=matchMedia('(prefers-reduced-motion: reduce)').matches,F=(v,f)=>f==='t'?fmtT(v):f==='m'?fmt(v):fmtInt(v);
+ const busy=()=>{const v=$('cardView');return v&&!v.hidden};if(!rm&&box.isConnected&&(busy()||!box.dataset.w)){box.dataset.w=1;setTimeout(()=>recapAnim(box),busy()?250:1100);return}
+ els.forEach((e,k)=>{const v=+e.dataset.n,f=e.dataset.f;if(rm){e.textContent=F(v,f);return}const t0=performance.now()+300+k*150,D=1100;
+  (function st(n){const p=Math.max(0,Math.min(1,(n-t0)/D)),q=1-Math.pow(1-p,3);e.textContent=F(v*q,f);if(p<1&&e.isConnected)requestAnimationFrame(st)})(performance.now())});
+ if(!rm){const cs=['#ff4d6d','#ffd23f','#7cf9ff','#9be15d','#c77dff','#ff9ad8'];for(let k=0;k<70;k++){const p=document.createElement('i');p.className='boomp';const s=4+Math.random()*6;p.style.cssText=`width:${s}px;height:${s}px;background:${cs[k%cs.length]}`;document.body.appendChild(p);
+  const x=Math.random()*innerWidth,dx=(Math.random()-.5)*160,d=1800+Math.random()*1800;p.animate([{transform:`translate(${x}px,-20px) rotate(0deg)`,opacity:1},{transform:`translate(${x+dx}px,${innerHeight+20}px) rotate(${360+Math.random()*360}deg)`,opacity:.8}],{duration:d,delay:Math.random()*900,easing:'cubic-bezier(.3,.1,.6,1)',fill:'both'}).onfinish=()=>p.remove()}}}
 
 /* ---------- capture à partager ---------- */
 function shareShot(){try{const c=document.createElement('canvas'),w=cv.width,h=cv.height;c.width=w;c.height=h+56;const g=c.getContext('2d');g.fillStyle='#0a0b15';g.fillRect(0,0,c.width,c.height);g.drawImage(cv,0,0);
