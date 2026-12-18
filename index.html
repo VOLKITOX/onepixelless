@@ -2228,13 +2228,22 @@ let seen=false;try{seen=localStorage.getItem(GKEY)==='1'}catch(e){}
 /* ---------- écran titre ---------- */
 function hasProgress(){return !!S&&(S.started||S.destroyed>200)}
 function updateTitle(){const p=hasProgress();$('tCont').hidden=!p;$('tNew').classList.toggle('go',!p);$('tmain').hidden=false;$('tconf').hidden=true}
-function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
+function showTitle(){updateTitle();const t=$('title');showPanel(t);setTitleMusic(true);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)pixelIn(t)}
+/* retour au menu principal : l'écran d'accueil se reconstitue pixel par pixel */
+function pixelIn(t){const W0=innerWidth,H0=innerHeight,B=Math.max(28,Math.round(Math.min(W0,H0)/22)),C=Math.ceil(W0/B),R=Math.ceil(H0/B),D=700,n=C*R,ord=new Float32Array(n);let mx=0;
+ for(let k=0;k<n;k++){const x=k%C,y=(k/C)|0,dx=(x+.5)/C-.5,dy=(y+.5)/R-.5;ord[k]=Math.random()*.75+(.71-Math.hypot(dx,dy))*.5;mx=Math.max(mx,ord[k])}for(let k=0;k<n;k++)ord[k]/=mx;
+ const sm=m=>{t.style.webkitMaskImage=t.style.maskImage=m;t.style.webkitMaskSize=t.style.maskSize='100% 100%';t.style.webkitMaskRepeat=t.style.maskRepeat='no-repeat'};
+ t.classList.add('bhole');const t0=performance.now();
+ (function step(now){const p=Math.min(1,(now-t0)/D);if(p>=1||t.hidden){sm('');t.classList.remove('bhole');return}let d='';
+  for(let k=0;k<n;k++)if(ord[k]<=p)d+=`M${k%C} ${(k/C)|0}h1v1h-1z`;
+  sm(`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${C} ${R}' preserveAspectRatio='none' shape-rendering='crispEdges'><path fill='#fff' d='${d||'M0 0'}'/></svg>`)}")`);requestAnimationFrame(step)})(t0)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.30.1';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.31.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.31.0',['Retour au menu principal : l’écran d’accueil se reconstitue en pixels']],
  ['2.30.1',['HUD minimaliste : léger fond sombre pour mieux lire, badge du labo plus coupé']],
  ['2.30.0',['HUD minimaliste : la barre du haut devient aussi transparente','En minimaliste, cliquer sur une balle ouvre une bulle avec ses améliorations']],
  ['2.29.1',['HUD minimaliste transparent, posé sur la carte ; flèche au centre']],
