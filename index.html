@@ -1751,17 +1751,18 @@ let IDEAS=null,IDEAS_ERR=false,IDEAS_T=0;
 function openExt(u){try{window.open(u,'_blank','noopener')}catch(e){}}
 async function loadIdeas(force){
  if(!force){try{const c=JSON.parse(localStorage.getItem('pixelbreaker_ideas')||'null');if(c&&Date.now()-c.t<180000){IDEAS=c.l;IDEAS_T=c.t;return}}catch(e){}}
- try{const r=await fetch(`https://api.github.com/repos/${IDEA_REPO}/issues?state=open&per_page=100`,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});if(!r.ok)throw 0;
+ try{const r=await fetch(`https://api.github.com/repos/${IDEA_REPO}/issues?state=open&per_page=100`,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});if(!r.ok){const rem=r.headers.get('x-ratelimit-remaining'),rs=+r.headers.get('x-ratelimit-reset');throw rem==='0'&&rs?{q:rs*1000}:{s:r.status}}
   const j=await r.json();IDEAS=j.filter(x=>!x.pull_request&&/^\s*\[id[ée]e\]/i.test(x.title)).map(x=>({t:x.title.replace(/^\s*\[id[ée]e\]\s*/i,'')||'(sans titre)',u:x.html_url,v:(x.reactions&&x.reactions['+1'])||0,d:Date.parse(x.created_at),a:x.user?x.user.login:''}))
    .sort((a,b)=>b.v-a.v||a.d-b.d);IDEAS_ERR=false;IDEAS_T=Date.now();try{localStorage.setItem('pixelbreaker_ideas',JSON.stringify({t:IDEAS_T,l:IDEAS}))}catch(e){}}
- catch(e){IDEAS_ERR=true;if(!IDEAS)IDEAS=[]}}
+ catch(e){IDEAS_ERR=e&&e.q?e:true;if(!IDEAS){try{const c=JSON.parse(localStorage.getItem('pixelbreaker_ideas')||'null');IDEAS=c&&c.l||[]}catch(_){IDEAS=[]}}}}
+function ideaErr(){const q=IDEAS_ERR&&IDEAS_ERR.q;if(q){const d=new Date(q);return`Limite de GitHub atteinte (60 consultations par heure). Réessaie à ${String(d.getHours()).padStart(2,'0')} h ${String(d.getMinutes()).padStart(2,'0')}.`}return'Impossible de joindre GitHub.'}
 function ideasRedraw(){const el=menuEl.querySelector('.ideas');if(menuView==='ideas'&&!menuEl.hidden&&el)el.outerHTML=ideasHTML()}
 function ideaAge(d){const h=(Date.now()-d)/36e5;return h<1?'à l’instant':h<24?`il y a ${Math.floor(h)} h`:`il y a ${Math.floor(h/24)} j`}
 function ideasHTML(){let h='<div class="ideas"><div class="ibar"><button class="mb go" data-m="ideanew">Proposer une idée</button><button class="mb sm" data-m="idearef">Actualiser</button></div>';
  if(IDEAS===null)h+='<p class="mtxt sm">Chargement…</p>';
- else if(IDEAS_ERR&&!IDEAS.length)h+='<p class="mtxt sm">Impossible de charger les idées (connexion requise).</p>';
+ else if(IDEAS_ERR&&!IDEAS.length)h+='<p class="mtxt sm">'+ideaErr()+'</p>';
  else if(!IDEAS.length)h+='<p class="mtxt sm">Aucune idée pour l’instant : propose la première !</p>';
- else h+='<ol class="ilist">'+IDEAS.map((x,i)=>{const top=i===0&&x.v>0,ready=top&&Date.now()-x.d>=48*36e5;
+ else h+=(IDEAS_ERR?'<p class="mtxt sm">'+ideaErr()+' Dernière liste chargée :</p>':'')+'<ol class="ilist">'+IDEAS.map((x,i)=>{const top=i===0&&x.v>0,ready=top&&Date.now()-x.d>=48*36e5;
   return`<li class="idea${top?' top':''}"><button data-m="idea:${i}" title="Ouvrir pour voter"><span class="iv">👍 ${x.v}</span><span class="it">${escH(x.t)}</span><small>${escH(x.a)} · ${ideaAge(x.d)}${top?' · <u>En tête</u>':''}${ready?' · <u class="rd">48 h écoulées : prête à être ajoutée</u>':''}</small></button></li>`}).join('')+'</ol>';
  return h+'<p class="mtxt sm">Proposer et voter (👍) se fait sur GitHub, avec un compte gratuit.</p></div>'}
 function notify(key,html,color,onClick,cls,life){life=life||6000;if(WANT_MENU)return;const box=$('notifs');if(!box)return;
@@ -2048,9 +2049,10 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.23.1';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.23.2';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.23.2',['Boîte à idées : message clair quand GitHub ne répond pas, dernière liste gardée en mémoire']],
  ['2.23.1',['Boîte à idées : correction de l’affichage (panneau vide, clignotement)']],
  ['2.23.0',['Molette de zoom à gauche de la carte, avec des niveaux intermédiaires','Rester appuyé sur une amélioration l’achète autant que possible','Boîte à idées : propose et vote, l’idée la plus votée est mise en avant']],
  ['2.22.0',['Notes de mise à jour affichées sur l’écran titre']],
