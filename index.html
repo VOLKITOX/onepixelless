@@ -900,7 +900,8 @@ html[data-lv="4"] #top,html[data-lv="4"] #bottom,html[data-lv="4"] .labwin,html[
 #treeIn .fi,#treeIn .fo{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;text-align:center}
 #treeIn .fo{width:auto;align-self:center;margin-top:-18px}
 #treeIn .fi i,#treeIn .fo i{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font:11px var(--px);font-style:normal;color:var(--mut);background:radial-gradient(circle at 34% 32%,rgba(255,255,255,.8) 0 14%,rgba(255,255,255,0) 16%),var(--c);box-shadow:0 0 10px var(--c),0 0 0 2px rgba(0,0,0,.55)}
-#treeIn .fo i{width:40px;height:40px}
+#treeIn .fo i{width:28px;height:28px}
+#lab .labwin{height:min(860px,100%);overflow:hidden}#lab .tree{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden}
 #treeIn .fi b{font:700 11px/1.1 var(--lb);text-transform:uppercase;color:#e6e9ff}
 #treeIn .fi small{font:16px/1 var(--tx);color:var(--pink)}#treeIn .fi.ok small{color:var(--grn)}
 #treeIn .fi.q i,#treeIn .fo.q i{background:#1b1d33;box-shadow:inset 0 0 0 2px #3a3f66}
@@ -1727,7 +1728,8 @@ function barMix(){const used=TYPES.filter(T=>S.t[T.id]&&S.t[T.id].l>0),tot=used.
   if(sg){tip.style.setProperty('--bt',sg.T.color);tip.innerHTML=`<i></i>${sg.T.name} · ${fmtInt(sg.n)} balle${sg.n>1?'s':''} · ${sg.p.toFixed(sg.p<10?1:0).replace('.',',')} %<small>des balles en jeu</small>`}
   else{tip.style.removeProperty('--bt');tip.innerHTML=`${(fill*100).toFixed(2).replace('.',',')} % détruit<small>${fmtInt(S.destroyed)} / ${fmtInt(GOAL)} pixels</small>`}
   tip.style.left=Math.max(90,Math.min(innerWidth-90,e.clientX))+'px';tip.style.top=(r.bottom)+'px';tip.hidden=false});
- bb.addEventListener('pointerleave',()=>{if(tip)tip.hidden=true})}
+ const hideTip=()=>{if(tip)tip.hidden=true};bb.addEventListener('pointerleave',hideTip);addEventListener('blur',hideTip);addEventListener('pointerdown',e=>{if(!bb.contains(e.target))hideTip()},true);
+ setInterval(()=>{if(tip&&!tip.hidden&&(!bb.matches(':hover')||!$('title').hidden||!menuEl.hidden||!$('lab').hidden))hideTip()},200)}
 function ui(){
  if(!ready)return;
  rateM=rateM*.8+earnAcc*4*.2;rateP=rateP*.8+pxAcc*4*.2;earnAcc=0;pxAcc=0;
@@ -2175,9 +2177,10 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.26.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.26.1';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.26.1',['Labo : balles de même taille, fenêtre de taille fixe','La bulle de progression en haut ne reste plus affichée dans les menus']],
  ['2.26.0',['Labo de fusion refait : chaque fusion sur une ligne, ingrédients, résultat et ce qui manque','Tri des balles : rareté, puissance, niveau, nombre ou nom']],
  ['2.25.0',['Refonte du panneau du bas : balles plus grandes et plus lisibles','Étiquette claire « Améliorer » ou « Débloquer » sur les balles achetables','Labo de fusion plus lisible, état des fusions bien visible']],
  ['2.24.0',['Thèmes visuels : Rétro, Néon, Sombre, Monochrome (Options › Affichage)','Skins de balles à débloquer (Collection › Skins)','Galerie des pixels spéciaux découverts (Collection › Pixels)','Histoire : 11 fragments à débloquer au fil des paliers','Événements saisonniers : Noël, Halloween et anniversaire du jeu','Récapitulatif animé en fin de partie']],
