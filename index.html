@@ -938,7 +938,14 @@ html.minihud #shop .sh-lab .lab2 .lt1{font-size:12px}
 html.minihud #shop .sh-lab .lab2 em.ls{margin:0 0 0 6px;padding:3px 6px;font-size:10px}
 html.minihud #shop .sh-lab .lab2 em.ls:not(.ok):not(.new){display:none}
 html.minihud #shop .sh-lab .labbtn .badge{min-width:22px;height:22px;font-size:10px;top:-9px;right:-9px}
-@media (max-width:1050px){#hudTog{right:396px}}
+#hudTog{right:auto;left:50%;margin-left:-32px}
+@media (min-width:821px){#launch{bottom:36px}
+ #app{position:relative}
+ html.minihud #bottom{position:absolute;left:0;right:0;bottom:0;background:none!important;border-top-color:transparent}
+ html.minihud #bottom::before{display:none}
+ html.minihud #stage{flex:1 1 auto}
+ html.minihud #launch{bottom:130px}html.minihud .minibox{bottom:108px}
+ html.minihud #hudTog{background:rgba(14,12,24,.85)}}
 @media (max-width:820px){#hudTog{right:auto;left:12px}html.minihud #shop .sh-lab .lab2 .lt1,html.minihud #shop .sh-lab .lab2 em.ls{display:none}}
 @media (max-width:820px){html.minihud #bottom{height:auto}html.minihud #stage{flex:1 1 auto;height:auto;min-height:0}html.minihud #shop{grid-template-columns:auto minmax(0,1fr);padding:10px 8px;overflow:hidden}html.minihud #shop .bchips{max-height:none}html.minihud #shop .sh-lab .labbtn{margin-right:0}}
 @keyframes fuseGreen{50%{background:#c9ff9a;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3),0 0 16px rgba(155,225,93,.85)}}
@@ -2210,9 +2217,10 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.29.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.29.1';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.29.1',['HUD minimaliste transparent, posé sur la carte ; flèche au centre']],
  ['2.29.0',['HUD minimaliste : la flèche au-dessus des balles réduit le panneau du bas à l’essentiel']],
  ['2.28.0',['La barre de zoom n’apparaît que pendant que tu zoomes']],
  ['2.27.1',['Labo : les trois balles d’une fusion sont alignées, le bouton Fusionner clignote en vert']],
