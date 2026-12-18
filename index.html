@@ -929,7 +929,8 @@ html.minihud #shop .bchips{display:flex;flex-wrap:nowrap;max-height:none;overflo
 html.minihud #shop .bchip{flex:none;height:44px;padding:0 10px 0 8px;gap:8px}
 html.minihud #shop .bchip .bico{width:24px;height:24px}
 html.minihud #shop .bchip .bn b{display:none}html.minihud #shop .bchip .bn small{font-size:17px}
-html.minihud #shop .bchip.can::after{content:"";top:-5px;right:-5px;width:10px;height:10px;padding:0;animation:none}
+html.minihud #shop .bchip.can::after{top:-9px;right:6px;padding:3px 5px 2px;font-size:7px;animation:none}
+html.minihud #shop .bchip.sel:not(.pp){--bc:#3a3f66;background:linear-gradient(180deg,rgba(30,33,62,.98),rgba(16,18,36,.98))}html.minihud #shop .bchip.sel.can:not(.pp){--bc:#5f8a45}html.minihud #shop .bchip.sel.locked.can:not(.pp){--bc:#b8901f}
 html.minihud #shop .bchip .ab{display:none}
 html.minihud #shop .sh-lab .labbtn.lab2{flex-direction:row;align-items:center;gap:8px;padding:6px 12px;min-height:0}
 html.minihud #shop .sh-lab .lab2 .flask{width:28px;height:28px}
@@ -1723,6 +1724,7 @@ function setMiniHud(on){OPT.minihud=!!on;if(!on)POPSEL=null;saveOpt();document.d
 document.getElementById('hudTog').onclick=()=>{uiBuy();setMiniHud(!OPT.minihud)};setMiniHud(!!OPT.minihud);
 var POPSEL=null,POPWAS=null,POPG=null;
 function popSync(){const d=shopEl.querySelector('.sh-det');if(!d)return;const on=!!(OPT.minihud&&POPSEL&&POPSEL===shopSel),c=on&&shopEl.querySelector(`[data-sel="${POPSEL}"]`);
+ shopEl.querySelectorAll('.bchip.pp').forEach(e=>e.classList.remove('pp'));if(c)c.classList.add('pp');
  d.classList.toggle('pop',!!c);if(!c){d.style.cssText='';POPWAS=null;return}const r=c.getBoundingClientRect(),same=POPWAS===POPSEL;
  if(!same||!POPG){const w=Math.min(440,innerWidth-16);POPG={w,x:Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),b:Math.round(innerHeight-r.top+14)}}
  d.classList.toggle('still',same);POPWAS=POPSEL;d.style.cssText=`left:${POPG.x}px;width:${POPG.w}px;bottom:${POPG.b}px;--ax:${Math.max(16,Math.min(POPG.w-16,Math.round(r.left+r.width/2-POPG.x)))}px`}
@@ -2242,9 +2244,10 @@ function pixelIn(t){const W0=innerWidth,H0=innerHeight,B=Math.max(28,Math.round(
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.31.1';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.31.2';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.31.2',['HUD minimaliste : étiquette « Améliorer » au lieu du point vert, la balle n’est surlignée que pendant que sa bulle est ouverte']],
  ['2.31.1',['Bulle d’améliorations : reste fixe et ne clignote plus à chaque achat']],
  ['2.31.0',['Retour au menu principal : l’écran d’accueil se reconstitue en pixels']],
  ['2.30.1',['HUD minimaliste : léger fond sombre pour mieux lire, badge du labo plus coupé']],
