@@ -917,12 +917,36 @@ html[data-lv="4"] #top,html[data-lv="4"] #bottom,html[data-lv="4"] .labwin,html[
 #treeIn .fc .cn{width:10px;height:10px;background:var(--gold);box-shadow:inset -2px -2px 0 var(--gold2)}
 #treeIn .fst{font:17px/1.15 var(--tx);color:var(--mut);text-align:center}
 #treeIn .fr .buyf{width:100%;color:#07130a;background:var(--grn);box-shadow:inset 0 -4px 0 rgba(0,0,0,.3);animation:fuseGreen 1s steps(2) infinite}
+#bottom{z-index:3}
+#hudTog{position:absolute;right:466px;top:-25px;z-index:3;width:64px;height:22px;display:flex;align-items:center;justify-content:center;background:var(--pn2);--bc:var(--ln);box-shadow:0 -3px 0 0 var(--bc),-3px 0 0 0 var(--bc),3px 0 0 0 var(--bc);cursor:pointer}
+#hudTog i{width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:8px solid var(--gold);transition:transform .2s}
+#hudTog:hover{--bc:var(--gold)}html.minihud #hudTog i{transform:rotate(180deg)}
+html.minihud #bottom{height:auto}
+html.minihud #shop{grid-template-columns:auto minmax(0,1fr);gap:14px;padding:10px 16px;overflow:hidden}
+html.minihud #shop .sh-det,html.minihud #shop .sh-h{display:none}
+html.minihud #shop .sh-list{gap:0}
+html.minihud #shop .bchips{display:flex;flex-wrap:nowrap;max-height:none;overflow-x:auto;overflow-y:visible;padding:10px 6px 6px;gap:10px;background:none;box-shadow:none}
+html.minihud #shop .bchip{flex:none;height:44px;padding:0 10px 0 8px;gap:8px}
+html.minihud #shop .bchip .bico{width:24px;height:24px}
+html.minihud #shop .bchip .bn b{display:none}html.minihud #shop .bchip .bn small{font-size:17px}
+html.minihud #shop .bchip.can::after{content:"";top:-5px;right:-5px;width:10px;height:10px;padding:0;animation:none}
+html.minihud #shop .bchip .ab{display:none}
+html.minihud #shop .sh-lab .labbtn.lab2{flex-direction:row;align-items:center;gap:8px;padding:6px 12px;min-height:0}
+html.minihud #shop .sh-lab .lab2 .flask{width:28px;height:28px}
+html.minihud #shop .sh-lab .lab2 .lt2,html.minihud #shop .sh-lab .lab2 .lprog,html.minihud #shop .sh-lab .lab2 .lt3{display:none}
+html.minihud #shop .sh-lab .lab2 .lt1{font-size:12px}
+html.minihud #shop .sh-lab .lab2 em.ls{margin:0 0 0 6px;padding:3px 6px;font-size:10px}
+html.minihud #shop .sh-lab .lab2 em.ls:not(.ok):not(.new){display:none}
+html.minihud #shop .sh-lab .labbtn .badge{min-width:22px;height:22px;font-size:10px;top:-9px;right:-9px}
+@media (max-width:1050px){#hudTog{right:396px}}
+@media (max-width:820px){#hudTog{right:auto;left:12px}html.minihud #shop .sh-lab .lab2 .lt1,html.minihud #shop .sh-lab .lab2 em.ls{display:none}}
+@media (max-width:820px){html.minihud #bottom{height:auto}html.minihud #stage{flex:1 1 auto;height:auto;min-height:0}html.minihud #shop{grid-template-columns:auto minmax(0,1fr);padding:10px 8px;overflow:hidden}html.minihud #shop .bchips{max-height:none}html.minihud #shop .sh-lab .labbtn{margin-right:0}}
 @keyframes fuseGreen{50%{background:#c9ff9a;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3),0 0 16px rgba(155,225,93,.85)}}
 #treeIn .node.lc>i{border-radius:50%;background-image:radial-gradient(circle at 34% 32%,rgba(255,255,255,.8) 0 14%,rgba(255,255,255,0) 16%)!important}
 @media (max-width:820px){.lg1{grid-template-columns:1fr 1fr!important;gap:8px!important}#treeIn .node.lc{min-height:0;padding:6px 8px}#treeIn .node.lc small{display:none}}
 @media (max-width:820px){#treeIn .node.fr{grid-template-columns:1fr;gap:10px;padding-left:16px}#treeIn .fi{width:70px}#treeIn .fact{flex-direction:row;align-items:center;justify-content:space-between}#treeIn .fr .buyf{width:auto}.labwin .shtop h4 small{display:block;margin:4px 0 0}}
 </style>
-<section id="bottom" aria-label="Balles et laboratoire"><div id="shop"></div></section>
+<section id="bottom" aria-label="Balles et laboratoire"><button id="hudTog" aria-label="HUD minimaliste" title="HUD minimaliste"><i></i></button><div id="shop"></div></section>
 </div>
 <div id="splash" role="img" aria-label="VOLKITOX game studio"><div class="spin"><div class="sbadge"><img src="studio.webp" alt=""></div><div class="sname">VOLKITOX</div><div class="ssub">game studio</div></div></div>
 <div id="title">
@@ -1680,6 +1704,9 @@ function sortBalls(v){const k=OPT.bsort||'def';if(k==='def')return v;const pw=T=
  f={rar:(a,b)=>rarOf(b).k-rarOf(a).k||tr(b)-tr(a),pow:(a,b)=>pw(b)-pw(a),tier:(a,b)=>tr(b)-tr(a)||rarOf(b).k-rarOf(a).k,qty:(a,b)=>S.t[b.id].n-S.t[a.id].n,name:(a,b)=>a.name.localeCompare(b.name,'fr')}[k]||(()=>0);
  return[...v].sort((a,b)=>(!S.has[a.id])-(!S.has[b.id])||f(a,b))}
 shopEl.addEventListener('change',e=>{if(e.target.matches('[data-srt]')){OPT.bsort=e.target.value;saveOpt();refreshShop(true)}});
+function setMiniHud(on){OPT.minihud=!!on;saveOpt();document.documentElement.classList.toggle('minihud',!!on);const b=document.getElementById('hudTog');if(b){b.title=b.ariaLabel=on?'Afficher le panneau complet':'HUD minimaliste';b.setAttribute('aria-pressed',on?'true':'false')}}
+document.getElementById('hudTog').onclick=()=>{uiBuy();setMiniHud(!OPT.minihud)};setMiniHud(!!OPT.minihud);
+shopEl.addEventListener('click',e=>{if(OPT.minihud&&e.target.closest('[data-sel]'))setMiniHud(false)},true);
 function buyAct(k,n){const a=actions[k];if(!a||(a.max&&a.max()))return false;const c=a.cost();if(S.money<c){if(!n)uiDeny();return false}S.money-=c;if(n%3===0)uiBuy();else metaEvt('buy');a.buy();recalc();syncBalls();refreshShop(true);buildLaunch();return true}
 let HOLD=null,holdDone=false;
 function holdStop(){if(HOLD){clearTimeout(HOLD.t);if(HOLD.n>1)toast(HOLD.n+' achats');HOLD=null}}
@@ -2183,9 +2210,10 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.28.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.29.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.29.0',['HUD minimaliste : la flèche au-dessus des balles réduit le panneau du bas à l’essentiel']],
  ['2.28.0',['La barre de zoom n’apparaît que pendant que tu zoomes']],
  ['2.27.1',['Labo : les trois balles d’une fusion sont alignées, le bouton Fusionner clignote en vert']],
  ['2.27.0',['Nouvelle transition : l’écran d’accueil se désagrège en pixels au lancement d’une partie']],
