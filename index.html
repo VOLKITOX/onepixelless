@@ -1754,7 +1754,8 @@ async function loadIdeas(force){
  try{const r=await fetch(`https://api.github.com/repos/${IDEA_REPO}/issues?state=open&per_page=100`,{headers:{Accept:'application/vnd.github+json'},cache:'no-store'});if(!r.ok)throw 0;
   const j=await r.json();IDEAS=j.filter(x=>!x.pull_request&&/^\s*\[id[ée]e\]/i.test(x.title)).map(x=>({t:x.title.replace(/^\s*\[id[ée]e\]\s*/i,'')||'(sans titre)',u:x.html_url,v:(x.reactions&&x.reactions['+1'])||0,d:Date.parse(x.created_at),a:x.user?x.user.login:''}))
    .sort((a,b)=>b.v-a.v||a.d-b.d);IDEAS_ERR=false;IDEAS_T=Date.now();try{localStorage.setItem('pixelbreaker_ideas',JSON.stringify({t:IDEAS_T,l:IDEAS}))}catch(e){}}
- catch(e){IDEAS_ERR=true}}
+ catch(e){IDEAS_ERR=true;if(!IDEAS)IDEAS=[]}}
+function ideasRedraw(){const el=menuEl.querySelector('.ideas');if(menuView==='ideas'&&!menuEl.hidden&&el)el.outerHTML=ideasHTML()}
 function ideaAge(d){const h=(Date.now()-d)/36e5;return h<1?'à l’instant':h<24?`il y a ${Math.floor(h)} h`:`il y a ${Math.floor(h/24)} j`}
 function ideasHTML(){let h='<div class="ideas"><div class="ibar"><button class="mb go" data-m="ideanew">Proposer une idée</button><button class="mb sm" data-m="idearef">Actualiser</button></div>';
  if(IDEAS===null)h+='<p class="mtxt sm">Chargement…</p>';
@@ -1831,7 +1832,7 @@ function renderMenu(){
   else h+=(window.claude?'':'<p class="ocat">Mises à jour</p><div class="mrow"><span><b>Version '+VERSION+'</b><small>Vérifiée automatiquement au lancement</small></span><button class="mb sm" data-m="updchk">Rechercher</button></div>')+'<p class="ocat">Sauvegardes</p><div class="mrow"><span><b>Gérer les sauvegardes</b></span><button class="mb sm" data-m="v:saves">Ouvrir</button></div><p class="ocat">Records</p><div class="mrow"><span><b>Effacer les records</b></span><button class="mb sm danger" data-m="v:rec">Effacer</button></div><p class="ocat">Tout recommencer</p><div class="mrow"><span><b>Réinitialisation complète</b><small>Partie, sauvegardes, records, cartes, succès, prestige et réglages</small></span><button class="mb sm danger" data-m="v:reset">Réinitialiser</button></div>';
   h+='</div><button class="mb" data-m="v:main">Retour</button>'}
  else if(menuView==='cards')h+='<div class="opane coll">'+cardsTab()+'</div><button class="mb" data-m="v:main">Retour</button>';
- else if(menuView==='ideas'){h+=ideasHTML()+'<button class="mb" data-m="v:main">Retour</button>';if(IDEAS===null)loadIdeas(false).then(()=>{if(menuView==='ideas'&&!menuEl.hidden)renderMenu()})}
+ else if(menuView==='ideas'){h+=ideasHTML()+'<button class="mb" data-m="v:main">Retour</button>';if(IDEAS===null)loadIdeas(false).then(ideasRedraw)}
  else if(menuView==='coll')h+=collHTML();
  else if(menuView==='recs'){h+='<div class="mrow" style="display:block"><div id="recs2" style="display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:4px 14px;font-size:19px;text-align:left"><span class="rh">Palier</span><span class="rh">Partie</span><span class="rh">Record</span>'+SPLITS.map(k=>`<span>${fmtInt(k)}</span><span>${S.splits[k]!=null?fmtT(S.splits[k]):'—'}</span><span>${REC[k]!=null?fmtT(REC[k]):'—'}</span>`).join('')+`<span style="color:var(--gold)">Pixel doré</span><span>${S.goldTime!=null?fmtT(S.goldTime):'—'}</span><span>${REC.gold!=null?fmtT(REC.gold):'—'}</span></div></div><button class="mb" data-m="v:main">Retour</button>`}
  else if(menuView==='audio'){const row=(on,vk,l,d)=>{const onv=on==='snd'?sndOn:OPT[on];return`<div class="mrow"><span><b>${l}</b><small>${d} · <span id="l_${vk}">${OPT[vk]} %</span></small></span><span class="mctl"><input type="range" data-v="${vk}" min="0" max="100" step="5" value="${OPT[vk]}" aria-label="${l}"><button class="tog${onv?' on':''}" data-m="t:${on}">${onv?'OUI':'NON'}</button></span></div>`};
@@ -1867,7 +1868,7 @@ $('mbody').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(
  else if(a==='new'){closeMenu();wipe()}
  else if(a==='updchk'){checkUpdate(true)}
  else if(a==='ideanew'){openExt(IDEA_NEW)}
- else if(a==='idearef'){IDEAS=null;renderMenu();loadIdeas(true).then(()=>{if(menuView==='ideas'&&!menuEl.hidden)renderMenu()})}
+ else if(a==='idearef'){IDEAS=null;ideasRedraw();loadIdeas(true).then(ideasRedraw)}
  else if(a==='idea'){const x=IDEAS&&IDEAS[+v];if(x)openExt(x.u)}
  else if(a==='fullreset'){try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('pixelbreaker'))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k));Storage.prototype.setItem=function(){}}catch(e){}toast('Tout a été effacé');setTimeout(()=>{try{location.reload()}catch(e){}},400)}
  else if(a==='clrrec'){REC={};saveRec();toast('Records effacés');menuView='opts';renderMenu()}
@@ -2047,9 +2048,10 @@ function showTitle(){updateTitle();showPanel($('title'));setTitleMusic(true)}
 let forceGuide=false;
 function hideTitle(noGuide){hidePanel($('title'));setTitleMusic(false);let sn=false;try{sn=localStorage.getItem(GKEY)==='1'}catch(e){}if((!sn||forceGuide)&&!noGuide)setTimeout(openGuide,260);forceGuide=false}
 /* numéro de version : majeure.mineure.correctif */
-const VERSION='2.23.0';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
+const VERSION='2.23.1';{const tm=$('tmain'),v=document.createElement('p');v.className='ver tver';v.title='Version du jeu (majeure.mineure.correctif)';tm.parentNode.appendChild(v)}document.querySelectorAll('.ver').forEach(e=>e.textContent='v'+VERSION+' bêta');
 /* ---------- notes de mise à jour (écran titre) ---------- */
 const NOTES=[
+ ['2.23.1',['Boîte à idées : correction de l’affichage (panneau vide, clignotement)']],
  ['2.23.0',['Molette de zoom à gauche de la carte, avec des niveaux intermédiaires','Rester appuyé sur une amélioration l’achète autant que possible','Boîte à idées : propose et vote, l’idée la plus votée est mise en avant']],
  ['2.22.0',['Notes de mise à jour affichées sur l’écran titre']],
  ['2.21.0',['Défis : 12 types différents, à réussir en temps limité','Récompenses selon la difficulté du défi','Nouveaux défis : coups critiques, zones à ouvrir, fusion, pixel spécial, pixel doré…']],
